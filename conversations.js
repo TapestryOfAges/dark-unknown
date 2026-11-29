@@ -610,16 +610,22 @@ OnConvTriggers["inn_25"] = function(speaker,keyword) {
 OnConvTriggers["inn_beldskae"] = function(speaker,keyword) {
   DU.gameflags.deleteFlag("inn_beldskae");
 
-  let upstairs = maps.getMap("beldskae2");
+  let destmap = "beldskae2";
+  if (PC.getHomeMap().getName() === "beldskae_saved") {
+    destmap = "beldskae2_saved";
+  }
+  let upstairs = maps.getMap(destmap);
   PC.addGold(-50);
   DrawCharFrame();
 //  targetCursor.inndest = {x: 39, y: 13};
 //  setTimeout(function() { InnRoom(39,13,[38,15], upstairs); }, 50);
   InnRoom(39,13,[38,15], upstairs);
 
-  let roomdoor = PC.getHomeMap().getTile(32,25).getTopFeature();
-  if (roomdoor.open) {
-    roomdoor.use(PC,1);
+  if (PC.getHomeMap().getName() === "beldskae") {
+    let roomdoor = PC.getHomeMap().getTile(32,25).getTopFeature();
+    if (roomdoor.open) {
+      roomdoor.use(PC,1);
+    }
   }
   return -1;
 }
