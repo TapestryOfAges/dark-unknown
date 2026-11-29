@@ -6,6 +6,13 @@ v 0.12.5
  * Smite's check for friendlies works even if the caster is an enemy
  * Empower no longer works with extra reagents in the mortar
  * You can no longer put more reagents in the mortar than the UI can fix
+ * Smite works properly now
+ * Plane of Air: you can no longer Blink outside the borders of where the winds can take you
+ * Being attacked makes you stop Waiting, if you weren't already stopping due to proximity
+ * After completing the Great Abyss, it tells you that your max mana has doubled
+ * ESC while watching the intro no longer glitches
+ * Main Menu attract screen fully redone
+ * Trying to stay at the inn in Beldskae after [Redacted] no longer causes a crash
 
 v 0.12.4
  * Fixed bug where The Smith would sometimes remember he had given you something across reloads
