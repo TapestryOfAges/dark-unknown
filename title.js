@@ -426,6 +426,8 @@ tv.StartAttract = function() {
 
   let dirt = `background-image:url("graphics/static.gif"); background-position: 0px -64px;width:32px;height:32px`;
   let dirtcoast = `background-image:url("graphics/static.gif"); background-position: -160px -1760px;width:32px;height:32px`;
+  let coastnw = `background-image:url("graphics/static.gif"); background-position: -96px -1664px;width:32px;height:32px`;
+  let coastne = `background-image:url("graphics/static.gif"); background-position: 0px -1696px;width:32px;height:32px`;
   // note- used to be NorthCoastSAND ?
   let post = `background-image:url("graphics/static.gif"); background-position: -96px -2400px;width:32px;height:32px`;
   let sign = `background-image:url("graphics/static.gif"); background-position: -64px -2272px;width:32px;height:32px`;
@@ -532,7 +534,7 @@ tv.StartAttract = function() {
   attractmap += `<td id='am5x8' style='position:relative;opacity:0;${grass}'></td>`;
   attractmap += `<td id='am6x8' style='position:relative;opacity:0;${grass}'></td>`;
   attractmap += `<td id='am7x8' style='position:relative;opacity:0;${grass}'></td>`;
-  attractmap += `<td id='am8x8' style='position:relative;opacity:0;${grass}'><div style='${tree}'></div></td>`;
+  attractmap += `<td id='am8x8' style='position:relative;opacity:0;${grass}'></td>`;
   attractmap += `<td id='am9x8' style='position:relative;opacity:0;${grass}'></td>`;
   attractmap += `<td id='am10x8' style='position:relative;opacity:0;${grass}'></td>`;
   attractmap += `<td id='am11x8' style='position:relative;opacity:0;${grass}'></td>`;
@@ -555,7 +557,7 @@ tv.StartAttract = function() {
   attractmap += `<td id='am5x9' style='position:relative;opacity:0;${grass}'></td>`;
   attractmap += `<td id='am6x9' style='position:relative;opacity:0;${grass}'><div style='${forest_nsew}'></div></td>`;
   attractmap += `<td id='am7x9' style='position:relative;opacity:0;${grass}'></td>`;
-  attractmap += `<td id='am8x9' style='position:relative;opacity:0;${grass}'></td>`;
+  attractmap += `<td id='am8x9' style='position:relative;opacity:0;${grass}'><div style='${tree}'></div></td>`;
   attractmap += `<td id='am9x9' style='position:relative;opacity:0;${grass}'></td>`;
   attractmap += `<td id='am10x9' style='position:relative;opacity:0;${grass}'></td>`;
   attractmap += `<td id='am11x9' style='position:relative;opacity:0;${grass}'><div id='am11x9a' style='${campfire}'></div></td>`;
@@ -599,11 +601,11 @@ tv.StartAttract = function() {
   attractmap += `<td id='am2x11' style='position:relative;opacity:0;${mountain2}'></td>`;
   attractmap += `<td id='am3x11' style='position:relative;opacity:0;${hill}'><div style='${mountain_se}'></div></td>`;
   attractmap += `<td id='am4x11' style='position:relative;opacity:0;${hill}'></td>`;
-  attractmap += `<td id='am5x11' style='position:relative;opacity:0;${grass}'><div style='${mountain_nw}'></div></td>`;
+  attractmap += `<td id='am5x11' style='position:relative;opacity:0;${hill}'><div style='${mountain_nw}'></div></td>`;
   attractmap += `<td id='am6x11' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='am7x11' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='am8x11' style='width:32px;height:32px'></td><td id='am9x11' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='am10x11' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='am11x11' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='am12x11' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='am13x11' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='am14x11' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='am15x11' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='am16x11' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='am17x11' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='am18x11' style='position:relative;opacity:0;width:32px;height:32px'></td>`;  
   attractmap += `<td id='am19x11' style='position:relative;opacity:0;${brush}'></td>`;
   attractmap += `<td id='am20x11' style='position:relative;opacity:0;${grass}'><div style='${hill_nw}'></div></td>`;
-  attractmap += `<td id='am21x11' style='position:relative;opacity:0;${grass}'><div style='${hill_n}'></div></td>`;
+  attractmap += `<td id='am21x11' style='position:relative;opacity:0;${grass}'><div style='${hill_ne}'></div></td>`;
   attractmap += `<td id='am22x11' style='position:relative;opacity:0;${grass}'><div style='${mountain_nw}'></div></td>`;
   attractmap += `<td id='am23x11' style='position:relative;opacity:0;${grass}'><div style='${mountain_n2}'></div></td></tr>`;
   attractmap += `<tr><td id='am1x12' style='position:relative;opacity:0;${mountain2}'></td>`;
@@ -642,7 +644,7 @@ tv.StartAttract = function() {
   attractmap += `</table>`;
 
   let attractmapx = "<table cellpadding='0' cellspacing='0' border='0'>";
-  attractmapx += `<tr><td id='amx1x1' style='position:relative;opacity:0;${cobble}'><div style='${brazier}'></div></td>`;
+  attractmapx += `<tr><td id='amx1x1' style='position:relative;opacity:0;${cobble}'><div id='amx1x1a' style='${brazier}'></div></td>`;
   attractmapx += `<td id='amx2x1' style='position:relative;opacity:0;${cobble}'></td>`;
   attractmapx += `<td id='amx3x1' style='position:relative;opacity:0;${cobble}'></td>`;
   attractmapx += `<td id='amx4x1' style='position:relative;opacity:0;${cobble}'></td>`;
@@ -655,9 +657,9 @@ tv.StartAttract = function() {
   attractmapx += `<td id='amx23x1' style='position:relative;opacity:0;${ocean_sw}'></td></tr>`;
   attractmapx += `<tr><td id='amx1x2' style='position:relative;opacity:0;${cobble}'></td>`;
   attractmapx += `<td id='amx2x2' style='position:relative;opacity:0;${cobble}'></td>`;
-  attractmapx += `<td id='amx3x2' style='position:relative;opacity:0;${cobble}'><div style='width:32px;height:32px;background-image:url("graphics/${chair[0]}");background-position:${chair[2]}px ${chair[3]}px'></div></td>`;
-  attractmapx += `<td id='amx4x2' style='position:relative;opacity:0;${cobble}'><div style='width:32px;height:32px;background-image:url("graphics/${tableedge[0]}");background-position:${tableedge[2]}px ${tableedge[3]}px'></div></td>`;
-  attractmapx += `<td id='amx5x2' style='position:relative;opacity:0;${cobble}'><div style='width:32px;height:32px;background-image:url("graphics/${table[0]}");background-position:${table[2]}px ${table[3]}px'></div></td>`;
+  attractmapx += `<td id='amx3x2' style='position:relative;opacity:0;${cobble}'><div style='${chair}'></div></td>`;
+  attractmapx += `<td id='amx4x2' style='position:relative;opacity:0;${cobble}'><div style='${tableedge}'></div></td>`;
+  attractmapx += `<td id='amx5x2' style='position:relative;opacity:0;${cobble}'><div style='${table}'></div></td>`;
   attractmapx += `<td id='amx6x2' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx7x2' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx8x2' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx9x2' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx10x2' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx11x2' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx12x2' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx13x2' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx14x2' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx15x2' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx16x2' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx17x2' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx18x2' style='position:relative;opacity:0;width:32px;height:32px'></td>`;
   attractmapx += `<td id='amx19x2' style='position:relative;opacity:0;${water5}'></td>`;
   attractmapx += `<td id='amx20x2' style='position:relative;opacity:0;${water6}'></td>`;
@@ -671,32 +673,32 @@ tv.StartAttract = function() {
   attractmapx += `<td id='amx5x3' style='position:relative;opacity:0;${cobble}'></td>`;
   attractmapx += `<td id='amx6x3' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx7x3' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx8x3' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx9x3' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx10x3' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx11x3' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx12x3' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx13x3' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx14x3' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx15x3' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx16x3' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx17x3' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx18x3' style='position:relative;opacity:0;width:32px;height:32px'></td>`;
   attractmapx += `<td id='amx19x3' style='position:relative;opacity:0;${water0}'></div></td>`;
-  attractmapx += `<td id='amx20x3' style='position:relative;opacity:0;background-image:url("graphics/${dirtcoast[0]}"); background-position: ${dirtcoast[2]}px ${dirtcoast[3]}px;width:32px;height:32px'></td>`;
-  attractmapx += `<td id='amx21x3' style='position:relative;opacity:0;background-image:url("graphics/${dirtcoast[0]}"); background-position: ${dirtcoast[2]}px ${dirtcoast[3]}px;width:32px;height:32px'></td>`;
-  attractmapx += `<td id='amx22x3' style='position:relative;opacity:0;background-image:url("graphics/${dirtcoast[0]}"); background-position: ${dirtcoast[2]}px ${dirtcoast[3]}px;width:32px;height:32px'></td>`;
-  attractmapx += `<td id='amx23x3' style='position:relative;opacity:0;${water4}'><div style='width:32px;height:32px;background-image:url("graphics/necoast-sand.gif");'></div></td></tr>`;
+  attractmapx += `<td id='amx20x3' style='position:relative;opacity:0;${water1}'><div style='position:absolute;left:0;top:0;${coastnw}'></div></td>`;
+  attractmapx += `<td id='amx21x3' style='position:relative;opacity:0;${dirtcoast}'></td>`;
+  attractmapx += `<td id='amx22x3' style='position:relative;opacity:0;${water3}'><div style='position:absolute;left:0;top:0;${coastne}'></div></td>`;
+  attractmapx += `<td id='amx23x3' style='position:relative;opacity:0;${water4}'></td></tr>`;
   attractmapx += `<tr><td id='amx1x4' style='position:relative;opacity:0;${wall}'></td>`;
   attractmapx += `<td id='amx2x4' style='position:relative;opacity:0;${wall}'></td>`;
   attractmapx += `<td id='amx3x4' style='position:relative;opacity:0;${cobble}'><div style='${door}'></div></td>`;
   attractmapx += `<td id='amx4x4' style='position:relative;opacity:0;${wall}'></td>`;
   attractmapx += `<td id='amx5x4' style='position:relative;opacity:0;${wall}'></td>`;
   attractmapx += `<td id='amx6x4' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx7x4' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx8x4' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx9x4' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx10x4' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx11x4' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx12x4' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx13x4' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx14x4' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx15x4' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx16x4' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx17x4' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx18x4' style='position:relative;opacity:0;width:32px;height:32px'></td>`;
-  attractmapx += `<td id='amx19x4' style='position:relative;opacity:0;${dirt}'></td>`;
+  attractmapx += `<td id='amx19x4' style='position:relative;opacity:0;${dirtcoast}'></td>`;
   attractmapx += `<td id='amx20x4' style='position:relative;opacity:0;${dirt}'></td>`;
-  attractmapx += `<td id='amx21x4' style='position:relative;opacity:0;${dirt}'></td>`;
-  attractmapx += `<td id='amx22x4' style='position:relative;opacity:0;${dirt}'></td>`;
-  attractmapx += `<td id='amx23x4' style='position:relative;opacity:0;${dirt}'></td></tr>`;
+  attractmapx += `<td id='amx21x4' style='position:relative;opacity:0;${grass}'><div style='position:absolute;left:0;top:0;background-image:url("graphics/TerrainBlend.gif");background-position:-32px -576px; height:32; width:32'></div></td>`;
+  attractmapx += `<td id='amx22x4' style='position:relative;opacity:0;${grass}'><div style='position:absolute;left:0;top:0;background-image:url("graphics/TerrainBlend.gif");background-position:-32px -576px; height:32; width:32'></div></td>`;
+  attractmapx += `<td id='amx23x4' style='position:relative;opacity:0;${dirtcoast}'></td></tr>`;
   attractmapx += `<tr><td id='amx1x5' style='position:relative;opacity:0;${sign}'></td>`;
   attractmapx += `<td id='amx2x5' style='position:relative;opacity:0;${cobbleroad}'></td>`;
   attractmapx += `<td id='amx3x5' style='position:relative;opacity:0;${cobbleroad}'></td>`;
   attractmapx += `<td id='amx4x5' style='position:relative;opacity:0;${cobbleroad}'></td>`;
   attractmapx += `<td id='amx5x5' style='position:relative;opacity:0;${grass}'></td>`;
   attractmapx += `<td id='amx6x5' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx7x5' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx8x5' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx9x5' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx10x5' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx11x5' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx12x5' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx13x5' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx14x5' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx15x5' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx16x5' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx17x5' style='position:relative;opacity:0;width:32px;height:32px'></td><td id='amx18x5' style='position:relative;opacity:0;width:32px;height:32px'></td>`;
-  attractmapx += `<td id='amx19x5' style='position:relative;opacity:0;${dirt}'></td>`;
-  attractmapx += `<td id='amx20x5' style='position:relative;opacity:0;${dirt}'></td>`;
+  attractmapx += `<td id='amx19x5' style='position:relative;opacity:0;${grass}'><div style='position:absolute;left:0;top:0;background-image:url("graphics/TerrainBlend.gif");background-position:-32px -576px; height:32; width:32'></div></td>`;
+  attractmapx += `<td id='amx20x5' style='position:relative;opacity:0;${grass}'><div style='position:absolute;left:0;top:0;background-image:url("graphics/TerrainBlend.gif");background-position:-224px -576px; height:32; width:32'></div></td>`;
   attractmapx += `<td id='amx21x5' style='position:relative;opacity:0;${grass}'></td>`;
   attractmapx += `<td id='amx22x5' style='position:relative;opacity:0;${grass}'></td>`;
-  attractmapx += `<td id='amx23x5' style='position:relative;opacity:0;${dirt}'></td></tr>`;
+  attractmapx += `<td id='amx23x5' style='position:relative;opacity:0;${grass}'><div style='position:absolute;left:0;top:0;background-image:url("graphics/TerrainBlend.gif");background-position:-192px -576px; height:32; width:32'></div></td></tr>`;
   attractmapx += `<tr><td id='amx1x6' style='position:relative;opacity:0;${grass}'><div style='${post}'></div></td>`;
   attractmapx += `<td id='amx2x6' style='position:relative;opacity:0;${cobbleroad}'></td>`;
   attractmapx += `<td id='amx3x6' style='position:relative;opacity:0;${cobbleroad}'></td>`;
@@ -797,7 +799,7 @@ tv.StartAttract = function() {
   attractmapx += `<td id='amx18x10' style='position:relative;opacity:0;${grass}'></td>`;
   attractmapx += `<td id='amx19x10' style='position:relative;opacity:0;${wall}'></td>`;
   attractmapx += `<td id='amx20x10' style='position:relative;opacity:0;${wall}'></td>`;
-  attractmapx += `<td id='amx21x10' style='position:relative;opacity:0;${cobble}'><div style='width:32px;height:32px;background-image:url("graphics/${door[0]}");background-position:${door[2]}px ${door[3]}px'></div></td>`;
+  attractmapx += `<td id='amx21x10' style='position:relative;opacity:0;${cobble}'><div style='${door}'></div></td>`;
   attractmapx += `<td id='amx22x10' style='position:relative;opacity:0;${wall}'></td>`;
   attractmapx += `<td id='amx23x10' style='position:relative;opacity:0;${wall}'></td></tr>`;
   attractmapx += `<tr><td id='amx1x11' style='position:relative;opacity:0;${grass}'></td>`;
@@ -820,7 +822,7 @@ tv.StartAttract = function() {
   attractmapx += `<td id='amx19x12' style='position:relative;opacity:0;${wall}'></td>`;
   attractmapx += `<td id='amx20x12' style='position:relative;opacity:0;${cobble}'></td>`;
   attractmapx += `<td id='amx21x12' style='position:relative;opacity:0;${cobble}'></td>`;
-  attractmapx += `<td id='amx22x12' style='position:relative;opacity:0;${cobble}'><div style='width:32px;height:32px;background-image:url("graphics/civ_green.gif");'></div></td>`;
+  attractmapx += `<td id='amx22x12' style='position:relative;opacity:0;${cobble}'>${this.BuildAttractHuman("civ2")}</td>`;
   attractmapx += `<td id='amx23x12' style='position:relative;opacity:0;${cobble}'></td></tr>`;
   attractmapx += `<tr><td id='amx1x13' style='position:relative;opacity:0;${grass}'></td>`;
   attractmapx += `<td id='amx2x13' style='position:relative;opacity:0;${cobbleroad}'></td>`;
@@ -854,6 +856,8 @@ tv.StartAttract = function() {
       attractdiv.innerHTML = attractmapx;
       tv.AnimateTile("am21x2a", 0, 4, 350, 450, "random", 1);
       tv.AnimateTile("am11x9a", -128, 4, 350, 450, "random", 1);
+      tv.AnimateTile("amx1x1a", -128, 4, 350, 450, "random", 1);
+      tv.animateAttractHuman("civ2");
       tv.ExecuteAttract(0);
     }
   }
@@ -1571,9 +1575,24 @@ tv.RunIntro = function(idx) {
     },1000);
   } else if (idx === 8) {
     gamestate.setMode("null");
-    document.getElementById('splash5').classList.remove('presentfadein');  
-    document.getElementById('splash5').classList.add('titlefadeout');
-    document.getElementById('splashtxt').classList.add('titlefadeout');
+    let currintro = document.getElementById('splash5');
+    if (!currintro) {
+      currintro = document.getElementById('splash4');
+    } 
+    if (!currintro) {
+      currintro = document.getElementById('splash3');
+    } 
+    if (!currintro) {
+      currintro = document.getElementById('splash2');
+    } 
+    if (!currintro) {
+      currintro = document.getElementById('splash1');
+    }
+    if (currintro) {
+      currintro.classList.remove('presentfadein');  
+      currintro.classList.add('titlefadeout');
+      document.getElementById('splashtxt').classList.add('titlefadeout');
+    }
     setTimeout(function() {
       tv.SecondPage();
       if (DU.settings.getSetting("music")) {
@@ -1629,6 +1648,9 @@ tv.ExecuteAttract = function(frame) {
   let chair = ["static.gif","",-32,-85*32];
   let food = ["static.gif","",-9*32,-113*32];
   let tableedge = ["static.gif","",-6*32,-85*32];
+  let orc = ["static.gif","",0,-4288];
+  let evileye = ["static.gif","",-5 * 32, -135 * 32];
+  let daemon = ["static.gif","", 0, -127 * 32];
   let fireball;
 
   if (!board1) { return; }
@@ -1643,9 +1665,11 @@ tv.ExecuteAttract = function(frame) {
       dur = 3000;
       break;
     case 1:
-      tv.protag = tv.BuildAttractHuman("protag");
+      tv.protag = tv.BuildAttractHuman("civ");
       document.getElementById("am12x8").innerHTML = tv.protag;
+      console.log(tv.protag);
       document.getElementById("am13x8").innerHTML = "";
+      tv.animateAttractHuman("civ");
       break;
     case 2:
       tv.protag = document.getElementById("am12x8").innerHTML
@@ -1785,6 +1809,7 @@ tv.ExecuteAttract = function(frame) {
       break;
     case 24:
       document.getElementById("amx3x11").innerHTML = tv.protag;
+      tv.animateAttractHuman("civ");
       delete tv.protag;
       break;
     case 25:
@@ -1850,11 +1875,12 @@ tv.ExecuteAttract = function(frame) {
       let seatedprotag = tv.BuildAttractHuman("sit");
       document.getElementById("amx3x3").innerHTML = ``;
       document.getElementById("amx3x2").innerHTML = seatedprotag;
+      tv.animateAttractHuman("sit");
       dur = 200;
       break;
     case 35:
       let cdiv = document.getElementById("amx4x2");
-      cdiv.innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/${food[0]}");background-position:${food[2]}px ${food[3]}px'></div>`;
+      cdiv.innerHTML += `<div style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/${food[0]}");background-position:${food[2]}px ${food[3]}px'></div>`;
       dur = 1800;
       break;
     case 36:
@@ -1862,17 +1888,19 @@ tv.ExecuteAttract = function(frame) {
       break;
     case 37:
       document.getElementById("amx3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/${chair[0]}");background-position:${chair[2]}px ${chair[3]}px'></div>`;
-      document.getElementById("amx3x3").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx3x3").innerHTML = tv.protag;
+      tv.animateAttractHuman("civ");
       break;
     case 38:
+      tv.protag = document.getElementById("amx3x3").innerHTML;
       document.getElementById("amx3x3").innerHTML = ``;
-      document.getElementById("amx3x4").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/${opendoor[0]}");background-position:${opendoor[2]}px ${opendoor[3]}px'><div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div></div>`;
+      document.getElementById("amx3x4").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/${opendoor[0]}");background-position:${opendoor[2]}px ${opendoor[3]}px'>${tv.protag}</div>`;
       tv.ShowTiles("x",1,6,5,6);
       tv.HideTiles("x",1,1,5,1);      
       break;
     case 39:
       document.getElementById("amx3x4").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/${opendoor[0]}");background-position:${opendoor[2]}px ${opendoor[3]}px'></div>`;
-      document.getElementById("amx3x5").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx3x5").innerHTML = tv.protag;
       tv.ShowTiles("x",1,7,5,7);
       tv.HideTiles("x",1,2,5,2);
       break;
@@ -1880,134 +1908,156 @@ tv.ExecuteAttract = function(frame) {
       document.getElementById("amx3x4").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/${door[0]}");background-position:${door[2]}px ${door[3]}px'></div>`;
       break;
     case 41: 
+      tv.protag = document.getElementById("amx3x5").innerHTML;
       document.getElementById("amx3x5").innerHTML = ``;
-      document.getElementById("amx3x6").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx3x6").innerHTML = tv.protag;
       tv.ShowTiles("x",1,8,5,8);
       tv.HideTiles("x",1,3,5,3);
       break;    
     case 42:
+      tv.protag = document.getElementById("amx3x6").innerHTML;
       document.getElementById("amx3x6").innerHTML = ``;
-      document.getElementById("amx3x7").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx3x7").innerHTML = tv.protag;
       tv.ShowTiles("x",1,9,5,9);
       tv.HideTiles("x",1,4,5,4);
       break;   
     case 43:
+      tv.protag = document.getElementById("amx3x7").innerHTML;
       document.getElementById("amx3x7").innerHTML = ``;
-      document.getElementById("amx3x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx3x8").innerHTML = tv.protag;
       tv.ShowTiles("x",1,10,5,10);
       tv.HideTiles("x",1,5,5,5);
       break;
     case 44:
+      tv.protag = document.getElementById("amx3x8").innerHTML;
       document.getElementById("amx3x8").innerHTML = ``;
-      document.getElementById("amx4x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx4x8").innerHTML = tv.protag;
       tv.ShowTiles("x",6,6,6,10);
       tv.HideTiles("x",1,6,1,10);
       break;
     case 45: 
+      tv.protag = document.getElementById("amx4x8").innerHTML;
       document.getElementById("amx4x8").innerHTML = ``;
-      document.getElementById("amx5x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx5x8").innerHTML = tv.protag;
       tv.ShowTiles("x",7,6,7,10);
       tv.HideTiles("x",2,6,2,10);
       break;
     case 46:
+      tv.protag = document.getElementById("amx5x8").innerHTML;
       document.getElementById("amx5x8").innerHTML = ``;
-      document.getElementById("amx6x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx6x8").innerHTML = tv.protag;
       tv.ShowTiles("x",8,6,8,10);
       tv.HideTiles("x",3,6,3,10);
       break;
     case 47:
+      tv.protag = document.getElementById("amx6x8").innerHTML;
       document.getElementById("amx6x8").innerHTML = ``;
-      document.getElementById("amx7x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx7x8").innerHTML = tv.protag;
       tv.ShowTiles("x",9,6,9,10);
       tv.HideTiles("x",4,6,4,10);
       break;
     case 48:
+      tv.protag = document.getElementById("amx7x8").innerHTML;
       document.getElementById("amx7x8").innerHTML = ``;
-      document.getElementById("amx8x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx8x8").innerHTML = tv.protag;
       tv.ShowTiles("x",10,6,10,10);
       tv.HideTiles("x",5,6,5,10);
       break;
     case 49:
+      tv.protag = document.getElementById("amx8x8").innerHTML;
       document.getElementById("amx8x8").innerHTML = ``;
-      document.getElementById("amx9x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx9x8").innerHTML = tv.protag;
       tv.ShowTiles("x",11,6,11,10);
       tv.HideTiles("x",6,6,6,10);
       break;
     case 50:
+      tv.protag = document.getElementById("amx9x8").innerHTML;
       document.getElementById("amx9x8").innerHTML = ``;
-      document.getElementById("amx10x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx10x8").innerHTML = tv.protag;
       tv.ShowTiles("x",12,6,12,10);
       tv.HideTiles("x",7,6,7,10);
       break;
     case 51:
+      tv.protag = document.getElementById("amx10x8").innerHTML;
       document.getElementById("amx10x8").innerHTML = ``;
-      document.getElementById("amx11x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx11x8").innerHTML = tv.protag;
       tv.ShowTiles("x",13,6,13,10);
       tv.HideTiles("x",8,6,8,10);
       break;
     case 52:
+      tv.protag = document.getElementById("amx11x8").innerHTML;
       document.getElementById("amx11x8").innerHTML = ``;
-      document.getElementById("amx12x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx12x8").innerHTML = tv.protag;
       tv.ShowTiles("x",14,6,14,10);
       tv.HideTiles("x",9,6,9,10);
       break;
     case 53:
+      tv.protag = document.getElementById("amx12x8").innerHTML;
       document.getElementById("amx12x8").innerHTML = ``;
-      document.getElementById("amx13x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx13x8").innerHTML = tv.protag;
       tv.ShowTiles("x",15,6,15,10);
       tv.HideTiles("x",10,6,10,10);
       break;
     case 54:
+      tv.protag = document.getElementById("amx13x8").innerHTML;
       document.getElementById("amx13x8").innerHTML = ``;
-      document.getElementById("amx14x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx14x8").innerHTML = tv.protag;
       tv.ShowTiles("x",16,6,16,10);
       tv.HideTiles("x",11,6,11,10);
       break;
     case 55:
+      tv.protag = document.getElementById("amx14x8").innerHTML;
       document.getElementById("amx14x8").innerHTML = ``;
-      document.getElementById("amx15x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx15x8").innerHTML = tv.protag;
       tv.ShowTiles("x",17,6,17,10);
       tv.HideTiles("x",12,6,12,10);
       break;
     case 56:
+      tv.protag = document.getElementById("amx15x8").innerHTML;
       document.getElementById("amx15x8").innerHTML = ``;
-      document.getElementById("amx16x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx16x8").innerHTML = tv.protag;
       tv.ShowTiles("x",18,6,18,10);
       tv.HideTiles("x",13,6,13,10);
       break;
     case 57:
+      tv.protag = document.getElementById("amx16x8").innerHTML;
       document.getElementById("amx16x8").innerHTML = ``;
-      document.getElementById("amx17x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx17x8").innerHTML = tv.protag;
       tv.ShowTiles("x",19,6,19,10);
       tv.HideTiles("x",14,6,14,10);
       break;
     case 58:
+      tv.protag = document.getElementById("amx17x8").innerHTML;
       document.getElementById("amx17x8").innerHTML = ``;
-      document.getElementById("amx18x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx18x8").innerHTML = tv.protag;
       tv.ShowTiles("x",20,6,20,10);
       tv.HideTiles("x",15,6,15,10);
       break;
     case 59:
+      tv.protag = document.getElementById("amx18x8").innerHTML;
       document.getElementById("amx18x8").innerHTML = ``;
-      document.getElementById("amx19x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx19x8").innerHTML = tv.protag;
       tv.ShowTiles("x",21,6,21,10);
       tv.HideTiles("x",16,6,16,10);
       break;
     case 60:
+      tv.protag = document.getElementById("amx19x8").innerHTML;
       document.getElementById("amx19x8").innerHTML = ``;
-      document.getElementById("amx20x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx20x8").innerHTML = tv.protag;
       tv.ShowTiles("x",22,6,22,10);
       tv.HideTiles("x",17,6,17,10);
       break;
     case 61:
+      tv.protag = document.getElementById("amx20x8").innerHTML;
       document.getElementById("amx20x8").innerHTML = ``;
-      document.getElementById("amx21x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx21x8").innerHTML = tv.protag;
       tv.ShowTiles("x",23,6,23,10);
       tv.HideTiles("x",18,6,18,10);
       break;
     case 62:
+      tv.protag = document.getElementById("amx21x8").innerHTML;
       document.getElementById("amx21x8").innerHTML = ``;
-      document.getElementById("amx21x9").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx21x9").innerHTML = tv.protag;
       tv.ShowTiles("x",19,11,23,11);
       tv.HideTiles("x",19,6,23,6);
       break;
@@ -2015,30 +2065,34 @@ tv.ExecuteAttract = function(frame) {
       document.getElementById("amx21x10").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/${opendoor[0]}");background-position:${opendoor[2]}px ${opendoor[3]}px'></div>`;
       break;
     case 64:
+      tv.protag = document.getElementById("amx21x9").innerHTML;
       document.getElementById("amx21x9").innerHTML = ``;
-      document.getElementById("amx21x10").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/${opendoor[0]}");background-position:${opendoor[2]}px ${opendoor[3]}px'><div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div></div>`;
+      document.getElementById("amx21x10").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/${opendoor[0]}");background-position:${opendoor[2]}px ${opendoor[3]}px'>${tv.protag}</div>`;
       tv.ShowTiles("x",19,12,23,12);
       tv.HideTiles("x",19,7,23,7);
       break;
     case 65:
       document.getElementById("amx21x10").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/${opendoor[0]}");background-position:${opendoor[2]}px ${opendoor[3]}px'></div>`;
-      document.getElementById("amx21x11").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("amx21x11").innerHTML = tv.protag;
       tv.ShowTiles("x",19,13,23,13);
       tv.HideTiles("x",19,8,23,8);
       dur = 1200;
       break;
     case 66:
-      document.getElementById("amx21x11").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      tv.protag = this.BuildAttractHuman("fighter");
+      document.getElementById("amx21x11").innerHTML = tv.protag;
+      tv.animateAttractHuman("fighter");
       break;
     case 67:
-      document.getElementById("amx21x10").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/${opendoor[0]}");background-position:${opendoor[2]}px ${opendoor[3]}px'><div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div></div>`;
+      tv.protag = document.getElementById("amx21x11").innerHTML;
       document.getElementById("amx21x11").innerHTML = ``;
+      document.getElementById("amx21x10").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/${opendoor[0]}");background-position:${opendoor[2]}px ${opendoor[3]}px'>${tv.protag}</div>`;
       tv.HideTiles("x",19,13,23,13);
       tv.ShowTiles("x",19,8,23,8);
       break;
     case 68:
       document.getElementById("amx21x10").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/${opendoor[0]}");background-position:${opendoor[2]}px ${opendoor[3]}px'></div>`;
-      document.getElementById("amx21x9").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      document.getElementById("amx21x9").innerHTML = tv.protag;
       tv.HideTiles("x",19,12,23,12);
       tv.ShowTiles("x",19,7,23,7);
       break;
@@ -2046,52 +2100,63 @@ tv.ExecuteAttract = function(frame) {
       document.getElementById("amx21x10").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/${door[0]}");background-position:${door[2]}px ${door[3]}px'></div>`;
       break;
     case 70:
+      tv.protag = document.getElementById("amx21x9").innerHTML;
       document.getElementById("amx21x9").innerHTML = ``;
-      document.getElementById("amx21x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      document.getElementById("amx21x8").innerHTML = tv.protag;
       tv.HideTiles("x",19,11,23,11);
       tv.ShowTiles("x",19,6,23,6);
       break;
     case 71:
+      tv.protag = document.getElementById("amx21x8").innerHTML;
       document.getElementById("amx21x8").innerHTML = ``;
-      document.getElementById("amx21x7").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      document.getElementById("amx21x7").innerHTML = tv.protag;
       tv.HideTiles("x",19,10,23,10);
       tv.ShowTiles("x",19,5,23,5);
       break;
     case 72:
+      tv.protag = document.getElementById("amx21x7").innerHTML;
       document.getElementById("amx21x7").innerHTML = ``;
-      document.getElementById("amx21x6").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      document.getElementById("amx21x6").innerHTML = tv.protag;
       tv.HideTiles("x",19,9,23,9);
       tv.ShowTiles("x",19,4,23,4);
       break;
     case 73:
+      tv.protag = document.getElementById("amx21x6").innerHTML;
       document.getElementById("amx21x6").innerHTML = ``;
-      document.getElementById("amx21x5").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      document.getElementById("amx21x5").innerHTML = tv.protag;
       tv.HideTiles("x",19,8,23,8);
       tv.ShowTiles("x",19,3,23,3);
       break;
     case 74:
+      tv.protag = document.getElementById("amx21x5").innerHTML;
       document.getElementById("amx21x5").innerHTML = ``;
-      document.getElementById("amx21x4").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      tv.savecoast = document.getElementById("amx21x4").innerHTML;
+      document.getElementById("amx21x4").innerHTML += tv.protag;
       tv.HideTiles("x",19,7,23,7);
       tv.ShowTiles("x",19,2,23,2);
       dur=2000;
       break;
     case 75:
-      document.getElementById("amx21x4").innerHTML = ``;
-      document.getElementById("amx21x5").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      document.getElementById("amx21x4").innerHTML = tv.savecoast;
+      delete tv.savecoast;
+      document.getElementById("amx21x5").innerHTML = tv.protag;
       tv.ShowTiles("x",19,7,23,7);
       tv.HideTiles("x",19,2,23,2);
       break;
     case 76:
+      tv.protag = document.getElementById("amx21x5").innerHTML;
       document.getElementById("amx21x5").innerHTML = ``;
-      document.getElementById("amx22x5").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      document.getElementById("amx22x5").innerHTML = tv.protag;
       break;
     case 77:
+      tv.protag = document.getElementById("amx22x5").innerHTML;
       document.getElementById("amx22x5").innerHTML = ``;
-      document.getElementById("amx23x5").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      tv.keepcoast = document.getElementById("amx23x5").innerHTML;
+      document.getElementById("amx23x5").innerHTML += tv.protag;
       break;
     case 78:
-      document.getElementById("amx23x5").innerHTML = ``;
+      document.getElementById("amx23x5").innerHTML = tv.keepcoast;
+      delete tv.keepcoast;
       break;
     case 79: 
       tv.HideTiles("x",19,3,19,7);
@@ -2126,97 +2191,119 @@ tv.ExecuteAttract = function(frame) {
       tv.ShowTiles("",23,1,23,3);
       break;
     case 88:
-      document.getElementById("am21x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/153.gif");'><div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div></div>`;
+      tv.savekeep = document.getElementById("am21x2").innerHTML;
+      document.getElementById("am21x2").innerHTML += tv.protag;
+      tv.animateAttractHuman("fighter");
       break;
     case 89:
-      document.getElementById("am21x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/153.gif");'></div>`;
-      document.getElementById("am21x3").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      document.getElementById("am21x2").innerHTML = tv.savekeep;
+      document.getElementById("am21x3").innerHTML = tv.protag;
+      delete tv.savekeep;
       tv.ShowTiles("",19,5,23,5);
       break;
     case 90:
+      tv.protag = document.getElementById("am21x3").innerHTML;
       document.getElementById("am21x3").innerHTML = ``;
-      document.getElementById("am21x4").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      document.getElementById("am21x4").innerHTML = tv.protag;
       tv.ShowTiles("",19,6,23,6);
       tv.HideTiles("",19,1,23,1);
       break;
     case 91:
+      tv.protag = document.getElementById("am21x4").innerHTML;
       document.getElementById("am21x4").innerHTML = ``;
-      document.getElementById("am21x5").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      document.getElementById("am21x5").innerHTML = tv.protag;
       tv.ShowTiles("",19,7,23,7);
       tv.HideTiles("",19,2,23,2);
-      document.getElementById("am22x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/339.gif");'></div>`;
+      tv.savedungeon = document.getElementById("am22x12").innerHTML;
+      document.getElementById("am22x12").innerHTML += `<div id='orcid' style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/static.gif");background-position:${orc[2]}px ${orc[3]}px'></div>`;
+      tv.AnimateTile("orcid", 0, 5, 300, 400, "random", 1);
       tv.ShowTiles("",20,10,23,13);
       break;
     case 92:
+      tv.protag = document.getElementById("am21x5").innerHTML;
       document.getElementById("am21x5").innerHTML = ``;
-      document.getElementById("am21x6").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      document.getElementById("am21x6").innerHTML = tv.protag;
       tv.ShowTiles("",19,8,23,8);
       tv.HideTiles("",19,3,23,3);
-      document.getElementById("am22x12").innerHTML = ``;
-      document.getElementById("am21x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/339.gif");'></div>`;
+      document.getElementById("am22x12").innerHTML = tv.savedungeon;
+      delete tv.savedungeon;
+      document.getElementById("am21x12").innerHTML = `<div id='orcid' style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/static.gif");background-position:${orc[2]}px ${orc[3]}px'></div>`;
       tv.ShowTiles("",19,10,19,13);
       break;
     case 93:
+      tv.protag = document.getElementById("am21x6").innerHTML;
       document.getElementById("am21x6").innerHTML = ``;
-      document.getElementById("am21x7").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      document.getElementById("am21x7").innerHTML = tv.protag;
       tv.ShowTiles("",19,9,23,9);
       tv.HideTiles("",19,4,23,4);
+      tv.orc = document.getElementById("am21x12").innerHTML;
       document.getElementById("am21x12").innerHTML = ``;
-      document.getElementById("am21x11").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/339.gif");'></div>`;
+      tv.savehill = document.getElementById("am21x11").innerHTML;
+      document.getElementById("am21x11").innerHTML += tv.orc;
       break;
     case 94:
+      tv.protag = document.getElementById("am21x7").innerHTML;
       document.getElementById("am21x7").innerHTML = ``;
-      document.getElementById("am21x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      document.getElementById("am21x8").innerHTML = tv.protag;
       tv.HideTiles("",19,4,23,4);
-      document.getElementById("am21x11").innerHTML = ``;
-      document.getElementById("am21x10").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/339.gif");'></div>`;
+      document.getElementById("am21x11").innerHTML = tv.savehill;
+      document.getElementById("am21x10").innerHTML = tv.orc;
       break;
     case 95:
+      tv.orc = document.getElementById("am21x10").innerHTML;
       document.getElementById("am21x10").innerHTML = ``;
-      document.getElementById("am21x9").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/339.gif");'></div>`;
+      document.getElementById("am21x9").innerHTML = tv.orc;
       break;
     case 96:
-      document.getElementById("am21x9").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/339.gif");'><div style='width:32px;height:32px;background-image:url("graphics/702.gif");'></div></div>`;
+      tv.orc = document.getElementById("am21x9").innerHTML;
+      document.getElementById("am21x9").innerHTML += `<div style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/static.gif");background-position:${RED_SPLAT_X}px ${RED_SPLAT_Y}px'></div>`;
       dur = 300;
       break;
     case 97:
-      document.getElementById("am21x9").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/339.gif");'></div>`;
+      document.getElementById("am21x9").innerHTML = tv.orc;
       break;
     case 98:
-      document.getElementById("am21x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'><div style='width:32px;height:32px;background-image:url("graphics/702.gif");'></div></div>`;
+      tv.protag = document.getElementById("am21x8").innerHTML;
+      document.getElementById("am21x8").innerHTML += `<div style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/static.gif");background-position:${RED_SPLAT_X}px ${RED_SPLAT_Y}px'></div>`;
       dur = 300;
       break;
     case 99:
-      document.getElementById("am21x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      document.getElementById("am21x8").innerHTML = tv.protag;
       break;
     case 100:
-      document.getElementById("am21x9").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/339.gif");'><div style='width:32px;height:32px;background-image:url("graphics/702.gif");'></div></div>`;
+      tv.orc = document.getElementById("am21x9").innerHTML;
+      document.getElementById("am21x9").innerHTML += `<div style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/static.gif");background-position:${RED_SPLAT_X}px ${RED_SPLAT_Y}px'></div>`;
       dur = 300;
       break;
     case 101:
-      document.getElementById("am21x9").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/339.gif");'></div>`;
+      document.getElementById("am21x9").innerHTML = tv.orc;
       break;
     case 102:
-      document.getElementById("am21x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'><div style='width:32px;height:32px;background-image:url("graphics/700.gif");'></div></div>`;
+      tv.protag = document.getElementById("am21x8").innerHTML;
+      document.getElementById("am21x8").innerHTML += `<div style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/static.gif");background-position:${RED_BALL_X}px ${RED_BALL_Y}px'></div>`;
       dur = 300;
       break;
     case 103:
-      document.getElementById("am21x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
-      document.getElementById("am22x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/337.gif");'></div>`;
+      document.getElementById("am21x8").innerHTML = tv.protag;
+      tv.savedungeon = document.getElementById("am22x12").innerHTML;
+      document.getElementById("am22x12").innerHTML += `<div id='eeid' style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/static.gif");background-position:${evileye[2]}px ${evileye[3]}px'></div>`;
+      tv.AnimateTile("eeid", -5*32, 5, 300, 400, "random", 1);
       break;
     case 104:
-      document.getElementById("am21x9").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/339.gif");'><div style='width:32px;height:32px;background-image:url("graphics/702.gif");'></div></div>`;
+      document.getElementById("am21x9").innerHTML += `<div style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/static.gif");background-position:${RED_SPLAT_X}px ${RED_SPLAT_Y}px'></div>`;
       dur = 300;
       break;
     case 105:
       document.getElementById("am21x9").innerHTML = ``;
       break;
     case 106:
+      tv.protag = document.getElementById("am21x8").innerHTML;
       document.getElementById("am21x8").innerHTML = ``;
-      document.getElementById("am21x9").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      document.getElementById("am21x9").innerHTML = tv.protag;
       tv.HideTiles("",19,5,23,5);
-      document.getElementById("am22x12").innerHTML = ``;
-      document.getElementById("am21x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/337.gif");'></div>`;
+      document.getElementById("am22x12").innerHTML = tv.savedungeon;
+      delete tv.savedungeon;
+      document.getElementById("am21x12").innerHTML = `<div id='eeid' style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/static.gif");background-position:${evileye[2]}px ${evileye[3]}px'></div>`;
       break;
     case 107:
       fireball = document.createElement("div");
@@ -2240,51 +2327,59 @@ tv.ExecuteAttract = function(frame) {
     case 109:
       fireball = document.getElementById("fireball");
       fireball.parentNode.removeChild(fireball);
-      document.getElementById("am21x9").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'><div style='width:32px;height:32px;background-image:url("graphics/702.gif");'></div></div>`;      
+      tv.protag = document.getElementById("am21x9").innerHTML;
+      document.getElementById("am21x9").innerHTML += `<div style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/static.gif");background-position:${RED_SPLAT_X}px ${RED_SPLAT_Y}px'></div>`;
       dur = 300;
       break;
     case 110:
-      document.getElementById("am21x9").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;      
+      document.getElementById("am21x9").innerHTML = tv.protag;      
       break;
     case 111:
+      tv.protag = document.getElementById("am21x9").innerHTML;
       document.getElementById("am21x9").innerHTML = ``;      
-      document.getElementById("am21x10").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;      
+      document.getElementById("am21x10").innerHTML = tv.protag;      
       tv.HideTiles("",19,6,23,6);
-      document.getElementById("am21x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/337.gif");'><div style='width:32px;height:32px;background-image:url("graphics/spellsparkles-anim.gif");background-position:0px -160px'></div></div>`;
+      tv.evileye = document.getElementById("am21x12").innerHTML;
+      document.getElementById("am21x12").innerHTML += `<div style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/spellsparkles-anim.gif");background-position:0px -160px'></div>`;
       break;
     case 112:
+      tv.protag = document.getElementById("am21x10").innerHTML;
       document.getElementById("am21x10").innerHTML = ``;      
-      document.getElementById("am21x11").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;      
+      document.getElementById("am21x11").innerHTML += tv.protag;      
       tv.HideTiles("",19,7,23,7);
-      document.getElementById("am21x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/337.gif");'></div>`;
+      document.getElementById("am21x12").innerHTML = tv.evileye;
       break;
     case 113:
-      document.getElementById("am21x11").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'><div style='width:32px;height:32px;background-image:url("graphics/700.gif");'></div></div>`;      
+      document.getElementById("am21x11").innerHTML += `<div style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/static.gif");background-position:${RED_BALL_X}px ${RED_BALL_Y}px'></div>`;
       dur = 300;
       break;
     case 114:
-      document.getElementById("am21x11").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;      
+      document.getElementById("am21x11").innerHTML = `${tv.savehill}${tv.protag}`;
       dur = 300;
       break;
     case 115:
-      document.getElementById("am21x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/337.gif");'><div style='width:32px;height:32px;background-image:url("graphics/702.gif");'></div></div>`;
+      tv.evileye = document.getElementById("am21x12").innerHTML;
+      document.getElementById("am21x12").innerHTML += `<div style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/static.gif");background-position:${RED_SPLAT_X}px ${RED_SPLAT_Y}px'></div>`;
       dur = 300;
       break;
     case 116:
       document.getElementById("am21x12").innerHTML = ``;
       break;
     case 117:
-      document.getElementById("am21x11").innerHTML = ``;
-      document.getElementById("am21x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;      
+      document.getElementById("am21x11").innerHTML = tv.savehill;
+      delete tv.savehill;
+      document.getElementById("am21x12").innerHTML = tv.protag;
       tv.HideTiles("",19,8,23,8);
       break;
     case 118:
+      tv.protag = document.getElementById("am21x12").innerHTML;
       document.getElementById("am21x12").innerHTML = ``;
-      document.getElementById("am22x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;      
+      tv.savedungeon = document.getElementById("am22x12").innerHTML;
+      document.getElementById("am22x12").innerHTML += tv.protag;
       tv.HideTiles("",19,9,19,13);
       break;
     case 119:
-      document.getElementById("am22x12").innerHTML = ``;
+      document.getElementById("am22x12").innerHTML = tv.savedungeon;
       break;
     case 120:
       tv.HideTiles("",20,9,20,13);
@@ -2309,314 +2404,366 @@ tv.ExecuteAttract = function(frame) {
       tv.ShowTiles("",1,10,4,14);
       break;
     case 127:
-      document.getElementById("am2x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      tv.savedungeon = document.getElementById("am2x12").innerHTML;
+      document.getElementById("am2x12").innerHTML += tv.protag;
+      tv.animateAttractHuman("fighter");
       break;
     case 128:
-      document.getElementById("am3x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
-      document.getElementById("am2x12").innerHTML = ``;
+      document.getElementById("am2x12").innerHTML = tv.savedungeon;
+      document.getElementById("am3x12").innerHTML = tv.protag;
       tv.ShowTiles("",1,10,5,14);
       break;
     case 129:
-      document.getElementById("am4x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      tv.protag = document.getElementById("am3x12").innerHTML;
       document.getElementById("am3x12").innerHTML = ``;
+      document.getElementById("am4x12").innerHTML = tv.protag;
       tv.ShowTiles("",2,10,6,14);
       tv.HideTiles("",1,10,1,14);
       break;
     case 130:
-      document.getElementById("am4x11").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      tv.protag = document.getElementById("am4x12").innerHTML;
       document.getElementById("am4x12").innerHTML = ``;
+      document.getElementById("am4x11").innerHTML = tv.protag;
       tv.ShowTiles("",2,9,6,13);
       break;
     case 131:
-      document.getElementById("am4x10").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      tv.savehill = document.getElementById("am4x10").innerHTML;
+      tv.protag = document.getElementById("am4x11").innerHTML
       document.getElementById("am4x11").innerHTML = ``;
+      document.getElementById("am4x10").innerHTML += tv.protag;
       tv.ShowTiles("",2,8,6,12);
       break;
     case 132:
-      document.getElementById("am2x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/385.gif");'></div>`;
+      document.getElementById("am2x12").innerHTML += `<div id='daemonid' style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/static.gif");background-position:${daemon[2]}px ${daemon[3]}px'></div>`;
+      tv.AnimateTile("daemonid", 0, 5, 300, 400, "random", 1);
       tv.ShowTiles("",1,10,5,14);
       break;
     case 133:
-      document.getElementById("am4x9").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
-      document.getElementById("am4x10").innerHTML = ``;
+      document.getElementById("am4x9").innerHTML = tv.protag;
+      document.getElementById("am4x10").innerHTML = tv.savehill;
       tv.ShowTiles("",2,7,5,7);
       break;
     case 134:
-      document.getElementById("am2x12").innerHTML = ``;
-      document.getElementById("am3x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/385.gif");'></div>`;
+      document.getElementById("am2x12").innerHTML = tv.savedungeon;
+      document.getElementById("am3x12").innerHTML = `<div id='daemonid' style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/static.gif");background-position:${daemon[2]}px ${daemon[3]}px'></div>`;
       break;
     case 135:
-      document.getElementById("am4x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      tv.protag = document.getElementById("am4x9").innerHTML;
       document.getElementById("am4x9").innerHTML = ``;
+      document.getElementById("am4x8").innerHTML = tv.protag;
       tv.ShowTiles("",2,6,5,6);
       break;
     case 136:
+      tv.daemon1 = document.getElementById("am3x12").innerHTML;
       document.getElementById("am3x12").innerHTML = ``;
-      document.getElementById("am4x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/385.gif");'></div>`;
-      document.getElementById("am2x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/351.gif");'></div>`;
+      document.getElementById("am4x12").innerHTML = tv.daemon1;
+      document.getElementById("am2x12").innerHTML += `<div id='daemon2id' style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/static.gif");background-position:${daemon[2]}px ${daemon[3]}px'></div>`;
+      tv.AnimateTile("daemon2id", 0, 5, 300, 400, "random", 1);
       break;
     case 137:
-      document.getElementById("am3x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      tv.protag = document.getElementById("am4x8").innerHTML;
       document.getElementById("am4x8").innerHTML = ``;
+      document.getElementById("am3x8").innerHTML = tv.protag;
       tv.ShowTiles("",1,6,5,6);
+      tv.ShowTiles("",1,7,1,9);
       break;
     case 138:
+      tv.daemon1 = document.getElementById("am4x12").innerHTML;
       document.getElementById("am4x12").innerHTML = ``;
-      document.getElementById("am4x11").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/385.gif");'></div>`;
+      document.getElementById("am4x11").innerHTML = tv.daemon1;
       break;
     case 139:
-      document.getElementById("am2x12").innerHTML = ``;
-      document.getElementById("am3x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/351.gif");'></div>`;
+      document.getElementById("am2x12").innerHTML = tv.savedungeon;
+      document.getElementById("am3x12").innerHTML = `<div id='daemon2id' style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/static.gif");background-position:${daemon[2]}px ${daemon[3]}px'></div>`;
       break;
     case 140: 
-      document.getElementById("am3x7").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      tv.protag = document.getElementById("am3x8").innerHTML;
       document.getElementById("am3x8").innerHTML = ``;
+      document.getElementById("am3x7").innerHTML = tv.protag;
       tv.ShowTiles("",1,5,5,5);
       break;
     case 141:
+      tv.daemon1 = document.getElementById("am4x11").innerHTML;
       document.getElementById("am4x11").innerHTML = ``;
-      document.getElementById("am4x10").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/385.gif");'></div>`;
+      document.getElementById("am4x10").innerHTML += tv.daemon1;
       break;
     case 142:
+      tv.daemon2 = document.getElementById("am3x12").innerHTML;
       document.getElementById("am3x12").innerHTML = ``;
-      document.getElementById("am4x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/351.gif");'></div>`;
+      document.getElementById("am4x12").innerHTML = tv.daemon2;
       break;
     case 143:
-      document.getElementById("am3x6").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      tv.protag = document.getElementById("am3x7").innerHTML;
+      document.getElementById("am3x6").innerHTML = tv.protag;
       document.getElementById("am3x7").innerHTML = ``;
       tv.ShowTiles("",1,4,5,4);
       break;
     case 144:
-      document.getElementById("am3x6").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'><div style='width:32px;height:32px;background-image:url("graphics/spellsparkles-anim.gif");background-position:0px -32px'></div></div>`;
+      tv.protag = document.getElementById("am3x6").innerHTML;
+      document.getElementById("am3x6").innerHTML += `<div style='width:32px;height:32px;background-image:url("graphics/spellsparkles-anim.gif");background-position:0px -32px'></div></div>`;
       dur = 800;
       break;
     case 145:
-      document.getElementById("am3x5").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      document.getElementById("am3x5").innerHTML = tv.protag;
       document.getElementById("am3x6").innerHTML = ``;
       tv.ShowTiles("",1,3,5,3);
       break;
     case 146: 
+      tv.daemon2 = document.getElementById("am4x12").innerHTML;
       document.getElementById("am4x12").innerHTML = ``;
-      document.getElementById("am3x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/351.gif");'></div>`;
+      document.getElementById("am3x12").innerHTML = tv.daemon2;
       break;    
     case 147:
-      document.getElementById("am3x4").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      tv.protag = document.getElementById("am3x5").innerHTML;
       document.getElementById("am3x5").innerHTML = ``;
+      document.getElementById("am3x4").innerHTML = tv.protag;
       tv.ShowTiles("",1,2,5,2);
       break;
     case 148:
+      tv.daemon2 = document.getElementById("am3x12").innerHTML;
       document.getElementById("am3x12").innerHTML = ``;
-      document.getElementById("am2x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/351.gif");'></div>`;
+      document.getElementById("am2x12").innerHTML += tv.daemon2;
       break;    
     case 149:
-      document.getElementById("am3x3").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
+      tv.protag = document.getElementById("am3x4").innerHTML;
       document.getElementById("am3x4").innerHTML = ``;
+      document.getElementById("am3x3").innerHTML = tv.protag;
       tv.ShowTiles("",1,1,5,1);
       break;
     case 150:
-      document.getElementById("am2x12").innerHTML = ``;
+      document.getElementById("am2x12").innerHTML = tv.savedungeon;
       break;    
     case 151: 
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/300.gif");'></div>`;
-      document.getElementById("am3x3").innerHTML = ``;
-      dur = 1000;
+      tv.savestones = document.getElementById("am3x2").innerHTML;
+      document.getElementById("am3x2").innerHTML += `<div id='attractmoongate' style='position:absolute;left:0;top:0;width:32px;height:32px;background-image:url("graphics/moongates.png");background-position: 0px 0px'></div>`;
+      tv.AnimateTile("attractmoongate", 0, 8, 225, 225, "cycle", 0);
+      dur = 250;
       break;
     case 152:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: 0px 0px'></div>`;
+      document.getElementById("attractmoongate").style.backgroundPositionY = "-8px";
       dur = 250;
       break;
     case 153:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: -32px 0px'></div>`;
+      document.getElementById("attractmoongate").style.backgroundPositionY = "-16px";
       dur = 250;
       break;
     case 154: 
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: -64px 0px'></div>`;
+      document.getElementById("attractmoongate").style.backgroundPositionY = "-24px";
       dur = 250;
       break;
     case 155:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: -96px 0px'></div>`;
-      dur = 250;
+      document.getElementById("attractmoongate").style.backgroundPositionY = "-32px";
+      dur = 1000;
       break;
     case 156:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: -128px 0px'></div>`;
+      tv.protag = document.getElementById("am3x3").innerHTML;
+      document.getElementById("am3x3").innerHTML = ``;
+      document.getElementById("am3x2").innerHTML += tv.protag;
       dur = 1000;
       break;
     case 157:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: -96px 0px'></div>`;
+      document.getElementById("fighterid").remove();
+      document.getElementById("attractmoongate").style.backgroundPositionY = "-24px";
       dur = 250;
-      document.getElementById("am4x10").innerHTML = ``;
-      document.getElementById("am4x11").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/385.gif");'></div>`;
+      document.getElementById("am4x10").innerHTML = tv.savehill;
+      document.getElementById("am4x11").innerHTML = tv.daemon1;
       break;
     case 158:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: -64px 0px'></div>`;
+      document.getElementById("attractmoongate").style.backgroundPositionY = "-16px";
       dur = 250;
       break;
     case 159:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: -32px 0px'></div>`;
+      document.getElementById("attractmoongate").style.backgroundPositionY = "-8px";
       dur = 250;
       break;
     case 160:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: 0px 0px'></div>`;
+      document.getElementById("attractmoongate").style.backgroundPositionY = "0px";
       dur = 250;
       break;
     case 161:
-      document.getElementById("am3x2").innerHTML = ``;
+      //document.getElementById("am3x2").innerHTML = ``;
+      tv.daemon1 = document.getElementById("am4x11").innerHTML;
       document.getElementById("am4x11").innerHTML = ``;
-      document.getElementById("am4x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/385.gif");'></div>`;
+      document.getElementById("am4x12").innerHTML = tv.daemon1;
       break; 
     case 162:
+      tv.daemon1 = document.getElementById("am4x12").innerHTML;
       document.getElementById("am4x12").innerHTML = ``;
-      document.getElementById("am3x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/385.gif");'></div>`;
+      document.getElementById("am3x12").innerHTML = tv.daemon1;
       break;
     case 163:
+      tv.daemon1 = document.getElementById("am3x12").innerHTML;
       document.getElementById("am3x12").innerHTML = ``;
-      document.getElementById("am2x12").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/385.gif");'></div>`;
+      document.getElementById("am2x12").innerHTML += tv.daemon1;
       break; 
     case 164:
-      document.getElementById("am2x12").innerHTML = ``;
+      document.getElementById("am2x12").innerHTML = tv.savedungeon;
       break;
     case 165:
-      tv.HideTiles("",1,6,5,14);
+      tv.HideTiles("",1,6,6,14);
       dur = 2000;
       break;
     case 166:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: 0px 0px'></div>`;
+      document.getElementById("attractmoongate").style.backgroundPositionY = "-8px";
       dur = 250;
       break;
     case 167:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: -32px 0px'></div>`;
+      document.getElementById("attractmoongate").style.backgroundPositionY = "-16px";
       dur = 250;
       break;
     case 168:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: -64px 0px'></div>`;
+      document.getElementById("attractmoongate").style.backgroundPositionY = "-24px";
       dur = 250;
       break;
     case 169:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: -96px 0px'></div>`;
+      document.getElementById("attractmoongate").style.backgroundPositionY = "-32px";
       dur = 250;
       break;
     case 170:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: -128px 0px'></div>`;
-      dur = 250;
+      // document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: -128px 0px'></div>`;
+      // dur = 250;
       break;
     case 171:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      tv.protag = this.BuildAttractHuman('civ');
+      tv.animateAttractHuman("civ");
+      document.getElementById("am3x2").innerHTML += tv.protag;
+      console.log(tv.protag);
       break;
     case 172:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: -128px 0px'></div>`;
-      document.getElementById("am3x3").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("civid").remove();
+      document.getElementById("am3x3").innerHTML = tv.protag;
       tv.ShowTiles("",1,5,5,5);
       dur = 250;
       break;
     case 173:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: -96px 0px'></div>`;
+      document.getElementById("attractmoongate").style.backgroundPositionY = "-24px";
       dur = 250;
       break;
     case 174:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: -64px 0px'></div>`;
+      document.getElementById("attractmoongate").style.backgroundPositionY = "-16px";
       dur = 250;
       break;
     case 175:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: -32px 0px'></div>`;
-      document.getElementById("am3x3").innerHTML = ``;
-      document.getElementById("am3x3").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("attractmoongate").style.backgroundPositionY = "-8px";
+      // tv.protag = document.getElementById("am3x3").innerHTML;
+      // document.getElementById("am3x3").innerHTML = ``;
+      // document.getElementById("am3x3").innerHTML = tv.protag;
       dur = 250;
       break;
     case 176:
-      document.getElementById("am3x2").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/moongates.gif");background-position: 0px 0px'></div>`;
+      document.getElementById("am3x2").innerHTML = tv.savestones;
+      delete tv.savestones;
+      delete tv.daemon1;
+      delete tv.daemon2;
       dur = 250;
       break;
     case 177:
-      document.getElementById("am3x2").innerHTML = ``;
+      // document.getElementById("am3x2").innerHTML = ``;
       dur = 250;
       break;
     case 178:
+      tv.protag = document.getElementById("am3x3").innerHTML;
       document.getElementById("am3x3").innerHTML = ``;
-      document.getElementById("am3x4").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("am3x4").innerHTML = tv.protag;
+      tv.animateAttractHuman("civ");
       tv.HideTiles("",1,1,5,1);
       tv.ShowTiles("",1,6,5,6);
       break;
     case 179:
+      tv.protag = document.getElementById("am3x4").innerHTML;
       document.getElementById("am3x4").innerHTML = ``;
-      document.getElementById("am3x5").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("am3x5").innerHTML = tv.protag;
       tv.HideTiles("",1,2,5,2);
       tv.ShowTiles("",1,7,5,7);
       break;
     case 180:
+      tv.protag = document.getElementById("am3x5").innerHTML;
       document.getElementById("am3x5").innerHTML = ``;
-      document.getElementById("am3x6").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("am3x6").innerHTML = tv.protag;
       tv.HideTiles("",1,3,5,3);
       tv.ShowTiles("",1,8,5,8);
       break;
     case 181:
+      tv.protag = document.getElementById("am3x6").innerHTML;
       document.getElementById("am3x6").innerHTML = ``;
-      document.getElementById("am3x7").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("am3x7").innerHTML = tv.protag;
       tv.HideTiles("",1,4,5,4);
       tv.ShowTiles("",1,9,5,9);
       break;
     case 182:
+      tv.protag = document.getElementById("am3x7").innerHTML;
       document.getElementById("am3x7").innerHTML = ``;
-      document.getElementById("am3x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("am3x8").innerHTML = tv.protag;
       tv.HideTiles("",1,5,5,5);
       tv.ShowTiles("",1,10,5,10);
       break;
     case 183:
+      tv.protag = document.getElementById("am3x8").innerHTML;
       document.getElementById("am3x8").innerHTML = ``;
-      document.getElementById("am4x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("am4x8").innerHTML = tv.protag;
       tv.HideTiles("",1,6,1,10);
       tv.ShowTiles("",6,7,6,10);
       break;
     case 184:
+      tv.protag = document.getElementById("am4x8").innerHTML;
       document.getElementById("am4x8").innerHTML = ``;
-      document.getElementById("am5x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("am5x8").innerHTML = tv.protag;
       tv.HideTiles("",2,6,2,10);
       tv.ShowTiles("",7,7,7,10);
       break;
     case 185:
+      tv.protag = document.getElementById("am5x8").innerHTML;
       document.getElementById("am5x8").innerHTML = ``;
-      document.getElementById("am6x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("am6x8").innerHTML = tv.protag;
       tv.HideTiles("",3,6,3,10);
       tv.ShowTiles("",8,7,8,10);
       break;
     case 186:
+      tv.protag = document.getElementById("am6x8").innerHTML;
       document.getElementById("am6x8").innerHTML = ``;
-      document.getElementById("am7x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("am7x8").innerHTML = tv.protag;
       tv.HideTiles("",4,6,4,10);
       tv.ShowTiles("",9,7,9,10);
       break;
     case 187:
+      tv.protag = document.getElementById("am7x8").innerHTML;
       document.getElementById("am7x8").innerHTML = ``;
-      document.getElementById("am8x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("am8x8").innerHTML = tv.protag;
       tv.HideTiles("",5,6,5,10);
       tv.ShowTiles("",10,7,10,10);
       break;
     case 188:
+      tv.protag = document.getElementById("am8x8").innerHTML;
       document.getElementById("am8x8").innerHTML = ``;
-      document.getElementById("am9x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("am9x8").innerHTML = tv.protag;
       tv.HideTiles("",6,7,6,10);
       tv.ShowTiles("",11,7,11,10);
       break;
     case 189:
+      tv.protag = document.getElementById("am9x8").innerHTML;
       document.getElementById("am9x8").innerHTML = ``;
-      document.getElementById("am10x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("am10x8").innerHTML = tv.protag;
       tv.HideTiles("",7,7,7,10);
       tv.ShowTiles("",12,7,12,10);
       break;
     case 190:
+      tv.protag = document.getElementById("am10x8").innerHTML;
       document.getElementById("am10x8").innerHTML = ``;
-      document.getElementById("am11x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("am11x8").innerHTML = tv.protag;
       tv.HideTiles("",8,7,8,10);
       tv.ShowTiles("",13,7,13,10);
       break;
     case 191:
+      tv.protag = document.getElementById("am11x8").innerHTML;
       document.getElementById("am11x8").innerHTML = ``;
-      document.getElementById("am12x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/310.gif");'></div>`;
+      document.getElementById("am12x8").innerHTML = tv.protag;
       tv.HideTiles("",9,7,9,10);
       tv.ShowTiles("",14,7,14,10);
       dur = 2000;
       break;
     case 192:
-      document.getElementById("am12x8").innerHTML = `<div style='width:32px;height:32px;background-image:url("graphics/master_spritesheet.png");background-position:-64px -800px'></div>`;
+      document.getElementById("am12x8").innerHTML = `<div id='protagonist' style='width:32px;height:32px;background-image:url("graphics/static.gif");background-position:-256px -5440px'></div>`;
+      document.getElementById("am13x8").innerHTML = `<div id='bedrollfoot' style='width:32px;height:32px;background-image:url("graphics/static.gif");background-position:-288px -5440px'></div>`;
       dur = 10000;
       frame = 0;
       break;
@@ -2779,18 +2926,18 @@ tv.BuildAttractHuman = function(which) {
   let humandiv = `<div id="${which}id" style="position:absolute; left:0; top:0; width:32; height:32">`;
   if (which === "civ") {
     humandiv += `<div id="${which}id1" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-12*32}px"></div>`;
-    humandiv += `<div id="${which}id2" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-43*32}px"></div>`;
+    humandiv += `<div id="${which}id2" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-46*32}px"></div>`;
     humandiv += `<div id="${which}id3" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-59*32}px"></div>`;
     humandiv += `<div id="${which}id4" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-60*32}px"></div>`;
   } else if (which === "civ2") {
     humandiv += `<div id="${which}id1" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-18*32}px"></div>`;
-    humandiv += `<div id="${which}id2" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-44*32}px"></div>`;
+    humandiv += `<div id="${which}id2" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-43*32}px"></div>`;
     humandiv += `<div id="${which}id3" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-61*32}px"></div>`;
     humandiv += `<div id="${which}id4" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-62*32}px"></div>`;
   } else if (which === "fighter") {
     humandiv += `<div id="${which}id1" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-32*32}px"></div>`;
-    humandiv += `<div id="${which}id2" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-51*32}px"></div>`;
-    humandiv += `<div id="${which}id3" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-59*32}px"></div>`;
+    humandiv += `<div id="${which}id2" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-46*32}px"></div>`;
+    humandiv += `<div id="${which}id3" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-71*32}px"></div>`;
     humandiv += `<div id="${which}id4" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-60*32}px"></div>`;
   } else if (which === "protag") {
     humandiv += `<div id="${which}id1" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-31*32}px"></div>`;
@@ -2799,7 +2946,7 @@ tv.BuildAttractHuman = function(which) {
     humandiv += `<div id="${which}id4" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanparts.gif'); background-position: 0px ${-60*32}px"></div>`;
   } else if (which === "sit") {
     // facing east
-    humandiv += `<div id="${which}id1" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanseated.gif'); background-position: ${-4*32}px ${-32*32}px"></div>`;
+    humandiv += `<div id="${which}id1" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanseated.gif'); background-position: ${-4*32}px ${-36*32}px"></div>`;
     humandiv += `<div id="${which}id2" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanseated.gif'); background-position: ${-4*32}px ${-7*32}px"></div>`;
     humandiv += `<div id="${which}id3" style="position:absolute; left:0; top:0; width:32; height:32; background-image:url('graphics/humanseated.gif'); background-position: ${-4*32}px ${-2*32}px"></div>`;
   } else {
@@ -2810,7 +2957,9 @@ tv.BuildAttractHuman = function(which) {
 }
 
 tv.animateAttractHuman = function(which) {
+//  console.log("animating" + which);
   let segments = [ document.getElementById(which+"id1") ];
+//  console.log(segments);
   if (!segments[0]) { return; }
   segments[1] = document.getElementById(which+"id2");
   segments[2] = document.getElementById(which+"id3");
@@ -2823,17 +2972,21 @@ tv.animateAttractHuman = function(which) {
   if (which === "sit") { 
     numframes = 2; 
     // set startframes for each segment
+    startframes = [-4*32,-4*32,-4*32,-4*32];
   }
   
   let newframe = Math.floor(Math.random() * numframes);
-  segments[0].style.backgroundPositionX = startframe + -1*newframe*32;
-  segments[1].style.backgroundPositionX = startframe + -1*newframe*32;
-  segments[2].style.backgroundPositionX = startframe + -1*newframe*32;
+//  console.log(newframe);
+//  console.log(segments[0].style.backgroundPositionX);
+  segments[0].style.backgroundPositionX = startframes[0] + -1*newframe*32 + "px";
+//  console.log(segments[0].style.backgroundPositionX);
+  segments[1].style.backgroundPositionX = startframes[1] + -1*newframe*32 + "px";
+  segments[2].style.backgroundPositionX = startframes[2] + -1*newframe*32 + "px";
   if (which !== "sit") {
-    segments[3].style.backgroundPositionX = startframe + -1*newframe*32;
+    segments[3].style.backgroundPositionX = startframes[3] + -1*newframe*32 + "px";
   }
 
-  let nexttime = Math.floor(Math.random() * 125) + 200;
+  let nexttime = Math.floor(Math.random() * 150) + 250;
   setTimeout(function() { 
     if (tv.animateAttractHuman) {
       tv.animateAttractHuman(which)
