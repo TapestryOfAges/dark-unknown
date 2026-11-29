@@ -666,13 +666,14 @@ function SpellInitials(who) {
   return initials;
 }
 
-function CheckMapForHostiles(who) {
+function CheckMapForHostiles(who, within) {
   let themap = who.getHomeMap();
   let npcs = themap.npcs.getAll();
   let arehostiles = -1;
   for (let i=0;i<npcs.length;i++) {
     if (npcs[i].getAttitude() === "hostile") { 
       let tmprad =  GetSquareDistance(who.getx(),who.gety(),npcs[i].getx(),npcs[i].gety());  
+      if (within && (tmprad <= within)) { return tmprad; }
       if (arehostiles === -1) { arehostiles = tmprad; }
       else if (tmprad < arehostiles) { arehostiles = tmprad; }
     }
@@ -1598,7 +1599,7 @@ function DiffTime(time1,time2) {
   return time2min - time1min;
 }
 
-function EndWaiting(who, inn) {
+function EndWaiting(who, inn, nosetplayer) {
   FadeIn();
 //  if (who.moveAfterWaiting) {
 //    if ((who.getx(1) !== who.moveAfterWaiting.x) || (who.gety(1) !== who.moveAfterWaiting.y)) {
@@ -1615,7 +1616,9 @@ function EndWaiting(who, inn) {
   }
   who.setWaiting(0);
   if (who === PC) {   // I mean, it only can be, but why not check?
-    setTimeout(function() { gamestate.setMode("player"); }, 1500); 
+    if (!nosetplayer) {
+      setTimeout(function() { gamestate.setMode("player"); }, 1500); 
+    }
     DrawCharFrame();
     DUCamera.Draw(PC.getHomeMap(),PC.getx(),PC.gety(),PC);
     //DrawMainFrame("draw",PC.getHomeMap(),PC.getx(),PC.gety());

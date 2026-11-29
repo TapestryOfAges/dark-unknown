@@ -297,6 +297,8 @@ function Attack(atk, def) {
   }
   if (def !== PC) {
     def.setAggro(1);
+  } else {
+    if (PC.getWaiting()) { EndWaiting(PC,0,1); }
   }
   DebugWrite("combat", "Attacking: weapon is " + weapon.getName() + "<br />");
   let tohit = atk.getHitChance(type) / 100;
