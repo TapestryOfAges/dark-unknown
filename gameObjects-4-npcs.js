@@ -2973,7 +2973,7 @@ PCObject.prototype.myTurn = function() {
     EndWaiting(this,this.atinn);
     endingwait = 1;
   } else if (waiting && (PC.getx() !== 0) && (PC.gety() !== 0)) {  // waiting somewhere that can have hostiles
-    let closemonsters = CheckMapForHostiles(PC);
+    let closemonsters = CheckMapForHostiles(PC,4);
     if ((closemonsters >= 0) && (closemonsters <= 4)) {
       maintext.addText("You become alert due to nearby enemies.");
       waiting = 0;
@@ -3196,6 +3196,9 @@ PCObject.prototype.dealDamage = function(dmg, src, type) {
   
   if (oldhp !== newhp) {
     DamageFlash();
+    if (this.getWaiting()) {
+      EndWaiting(PC,0,1);
+    }
 //    DrawCharFrame();
   }
   
