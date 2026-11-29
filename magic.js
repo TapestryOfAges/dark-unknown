@@ -2375,7 +2375,7 @@ magic[SPELL_BLINK_LEVEL][SPELL_BLINK_ID].executeSpell = function(caster, infused
     ShuffleArray(possdest);
     while (!success && possdest[0]) {
       let tile = castermap.getTile(possdest[0].x,possdest[0].y);
-      if ((tile !== "OoB") && (tile.canMoveHere(castermove, 0).canmove)) {
+      if ((tile !== "OoB") && (tile.canMoveHere(castermove, 0).canmove) && (tile.getTerrain().getName() !== "AirPlaneWindX")) {
         let fea = tile.features.getAll();
         let vaultwalk = 0;
         for (let i=0;i<fea.length;i++) {
@@ -2808,13 +2808,13 @@ magic[SPELL_SMITE_LEVEL][SPELL_SMITE_ID].executeSpell = function(caster, infused
 
   for (let i=foes.length-1;i>=0;i--) {
     // remove multi-tile segments
-    if (foes.hasOwnProperty("attachedTo")) { foes.splice(i,1); } 
+    if (foes[i].hasOwnProperty("attachedTo")) { foes.splice(i,1); } 
 
     // remove non-enemies
     if (caster.getAttitude() === "hostile") { 
-      if (foes.getAttitude() !== "friendly") { foes.splice(i,1); }
+      if (foes[i].getAttitude() !== "friendly") { foes.splice(i,1); }
     } else {
-      if (foes.getAttitude() !== "hostile") { foes.splice(i,1); }
+      if (foes[i].getAttitude() !== "hostile") { foes.splice(i,1); }
     }
   }
   
