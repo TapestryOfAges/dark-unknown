@@ -545,6 +545,10 @@ function DoAction(code, ctrl) {
         delete targetCursor.x;
         delete targetCursor.y;
         delete targetCursor.command;
+        let shovel = PC.checkInventory("SpectralShovel");
+        if (shovel) {
+          PC.removeFromInventory(shovel);
+        }
         questlog.complete(115);
         PC.diffKarma(1);
         gamestate.setMode("null");
