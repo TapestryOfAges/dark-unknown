@@ -139,17 +139,17 @@ function page_pre_zero() {
       let changelog = document.getElementById("changelog");
       if (changelog) {
         changelog.innerHTML = `<p class='charcreate'>CHANGELOG:</p><ul style='margin-top:0px>`;
-        changelog.innerHTML += `<li class='changelog'>Fixed bug where The Smith would sometimes remember he had given you something across reloads</li>`;
-        changelog.innerHTML += `<li class='changelog'>Fixed stupid typo in previous version's roguelike potions fix</li>`;
-        changelog.innerHTML += `<li class='changelog'>Animals no longer leave blood splotches</li>`;
-        changelog.innerHTML += `<li class='changelog'>The King now asks if you need healing when he greets you, if he doesn't have something more important to say</li>`;
-        changelog.innerHTML += `<li class='changelog'>Finished drafts of new versions of both Almanac and Player Reference Guide</li>`;
-        changelog.innerHTML += `<li class='changelog'>Standardized the two possible responses when Searching and not finding anything, to prevent spoilers</li>`;
-//        changelog.innerHTML += `<li class='changelog'></li>`;
-//        changelog.innerHTML += `<li class='changelog'></li>`;
-//        changelog.innerHTML += `<li class='changelog'></li>`;
-//        changelog.innerHTML += `<li class='changelog'></li>`;
-//        changelog.innerHTML += `<li class='changelog'></li>`;
+        changelog.innerHTML += `<li class='changelog'>Trying to use a ladder/stair/etc when something is standing on the destination now successfully pushes them off</li>`;
+        changelog.innerHTML += `<li class='changelog'>Grotto beginning lever cannot be used more than once</li>`;
+        changelog.innerHTML += `<li class='changelog'>Smite's check for friendlies works even if the caster is an enemy</li>`;
+        changelog.innerHTML += `<li class='changelog'>Empower no longer works with extra reagents in the mortar</li>`;
+        changelog.innerHTML += `<li class='changelog'>You can no longer put more reagents in the mortar than the UI can fix</li>`;
+        changelog.innerHTML += `<li class='changelog'>Plane of Air: you can no longer Blink outside the borders of where the winds can take you</li>`;
+        changelog.innerHTML += `<li class='changelog'>Being attacked makes you stop Waiting, if you weren't already stopping due to proximity</li>`;
+        changelog.innerHTML += `<li class='changelog'>After completing the Great Abyss, it tells you that your max mana has doubled</li>`;
+        changelog.innerHTML += `<li class='changelog'>ESC while watching the intro no longer glitches</li>`;
+        changelog.innerHTML += `<li class='changelog'>Main Menu attract screen fully redone</li>`;
+        changelog.innerHTML += `<li class='changelog'>Trying to stay at the inn in Beldskae after [Redacted] no longer causes a crash</li>`;
         changelog.innerHTML += `</ul>`;
       }
     }
