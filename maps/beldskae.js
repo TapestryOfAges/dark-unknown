@@ -1184,8 +1184,10 @@ mappages["beldskae_scour"].onload = function(mapref) {
         npcs[i].onDeath = "scouring";
       }
     }
-    mapmagic["beldskae_scour"] = JSON.parse(JSON.stringify(mapmagic["beldskae"]));
-    if (mapmagic["beldskae2"]) { 
+    if (mapmagic.hasOwnProperty("beldskae")) { 
+      mapmagic["beldskae_scour"] = JSON.parse(JSON.stringify(mapmagic["beldskae"]));
+    }
+    if (mapmagic.hasOwnProperty("beldskae2")) { 
       mapmagic["beldskae2_scour"] = JSON.parse(JSON.stringify(mapmagic["beldskae2"]));
     }
   }
@@ -1604,7 +1606,9 @@ mappages["beldskae_razed"].onload = function(mapref) {
       }
     }
     if (!DU.gameflags.getFlag("visited_beldskae_razed")) {
-      mapmagic["beldskae_razed"] = JSON.parse(JSON.stringify(mapmagic["beldskae"]));
+      if (mapmagic.hasOwnProperty("beldskae")) {
+        mapmagic["beldskae_razed"] = JSON.parse(JSON.stringify(mapmagic["beldskae"]));
+      }
       DU.gameflags.setFlag("visited_beldskae_razed",1);
     }
   }
@@ -1943,8 +1947,10 @@ mappages["beldskae_saved"].editorLabels = '{"div_tile23x10":"Ariel shop","div_ti
 mappages["beldskae_saved"].onload = function(mapref) {
   if ((gamestate.getMode() !== "loadgame") && (!DU.gameflags.getFlag("editor"))) {
     if (!DU.gameflags.getFlag("visited_beldskae_saved")) {
-      mapmagic["beldskae_saved"] = JSON.parse(JSON.stringify(mapmagic["beldskae"]));
-      if (mapmagic["beldskae2"]) {
+      if (mapmagic.hasOwnProperty("beldskae")) {
+        mapmagic["beldskae_saved"] = JSON.parse(JSON.stringify(mapmagic["beldskae"]));
+      }
+      if (mapmagic.hasOwnProperty("beldskae2")) {
         mapmagic["beldskae2_saved"] = JSON.parse(JSON.stringify(mapmagic["beldskae2"]));
       }
       DU.gameflags.setFlag("visited_beldskae_saved",1);
