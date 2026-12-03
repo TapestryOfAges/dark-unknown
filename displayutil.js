@@ -196,8 +196,9 @@ function FinishAnimation(param) {
       }
     }
     if ((param.atk === PC) && param.atk.dead) { param.endturn = 0; }
-  } else {
-    if (retval["txt"] === "You") { retval["txt"] = ""; } 
+  } else if (retval["txt"] === "You") { retval["txt"] = ""; } 
+  else if ((param.dmg > 0)  && (dmg === 0) && (retval["txt"])) {
+    retval["txt"] += ": No damage!";
   }
   if (retval["txt"]) {
     maintext.addText(retval["txt"]);
