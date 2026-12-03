@@ -3793,7 +3793,7 @@ ais.ai_magmaspit = function(who) {
   let descval = { txt: desc };
   let lava = localFactory.createTile("TempLava");
   who.getHomeMap().placeThing(tgt.getx(),tgt.gety(),lava);
-  lava.expiresTime = DUTime.getGameClock() + Dice.roll("2d20") * SCALE_TILE;
+  lava.expiresTime = DUTime.getGameClock() + Dice.roll("2d20") * SCALE_TIME;
 
   AnimateEffect({atk:who, def:tgt, fromcoords:fromcoords, tocoords:tocoords, ammographic:bolt, destgraphic:destgraphic, sounds:{}, type:"missile", duration:duration, ammoreturn:0, dmg:dmg, endturn:1, retval:descval, dmgtype:"fire",doagain:[]});
   setTimeout(function() { 
