@@ -11830,10 +11830,13 @@ EPlatformOfWavesTile.prototype = new FeatureObject();
 EPlatformOfWavesTile.prototype.walkon = function(who) {
   let response = {msg:""};
   if (who.runes.kings) {
-    response["msg"] = "You step on the platform bearing the symbol of the Rune of Waves. Your own marking burns in sympathy, and the barrier ahead dissolves.";
     let barrier = who.getHomeMap().getTile(51,48).getTopFeature();
-    who.getHomeMap().deleteThing(barrier);
-    DUCamera.DrawOne(who.getHomeMap(),51,48);
+    if (barrier) {
+      response["msg"] = "You step on the platform bearing the symbol of the Rune of Waves. Your own marking burns in sympathy, and the barrier ahead dissolves.";
+      let barrier = who.getHomeMap().getTile(51,48).getTopFeature();
+      who.getHomeMap().deleteThing(barrier);
+      DUCamera.DrawOne(who.getHomeMap(),51,48);
+    }
   } else {
     response["msg"] = "You step on the platform bearing a runic symbol. You have the sense of being analyzed... and found wanting.";
   }
@@ -11914,7 +11917,7 @@ function EPlatformOfWindsTile() {
   this.graphic = "static.gif";
   this.spritexoffset = -5*32;
   this.spriteyoffset = -110*32;
-  this.layers = [["static.gif","",-5*32,-161*32]];
+  this.layers = [["static.gif","",-7*32,-161*32]];
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.prefix = "a";
   this.desc = "platform";
@@ -11925,10 +11928,12 @@ EPlatformOfWindsTile.prototype = new FeatureObject();
 EPlatformOfWindsTile.prototype.walkon = function(who) {
   let response = {msg:""};
   if (who.runes.kings) {
-    response["msg"] = "You step on the platform bearing the symbol of the Rune of Winds. Your own marking burns in sympathy, and the barrier ahead dissolves.";
     let barrier = who.getHomeMap().getTile(52,51).getTopFeature();
-    who.getHomeMap().deleteThing(barrier);
-    DUCamera.DrawOne(who.getHomeMap(),52,51);
+    if (barrier) {
+      response["msg"] = "You step on the platform bearing the symbol of the Rune of Winds. Your own marking burns in sympathy, and the barrier ahead dissolves.";
+      who.getHomeMap().deleteThing(barrier);
+      DUCamera.DrawOne(who.getHomeMap(),52,51);
+    }
   } else {
     response["msg"] = "You step on the platform bearing a runic symbol. You have the sense of being analyzed... and found wanting.";
   }
@@ -11966,10 +11971,12 @@ EPlatformOfKingsTile.prototype = new FeatureObject();
 EPlatformOfKingsTile.prototype.walkon = function(who) {
   let response = {msg:""};
   if (who.runes.kings) {
-    response["msg"] = "You step on the platform bearing the symbol of the Rune of Kings. Your own marking burns in sympathy, and the barrier ahead dissolves.";
     let barrier = who.getHomeMap().getTile(48,49).getTopFeature();
-    who.getHomeMap().deleteThing(barrier);
-    DUCamera.DrawOne(who.getHomeMap(),48,49);
+    if (barrier) {
+      response["msg"] = "You step on the platform bearing the symbol of the Rune of Kings. Your own marking burns in sympathy, and the barrier ahead dissolves.";
+      who.getHomeMap().deleteThing(barrier);
+      DUCamera.DrawOne(who.getHomeMap(),48,49);
+    }
   } else {
     response["msg"] = "You step on the platform bearing a runic symbol. You have the sense of being analyzed... and found wanting.";
   }
@@ -12007,10 +12014,12 @@ EPlatformOfFlamesTile.prototype = new FeatureObject();
 EPlatformOfFlamesTile.prototype.walkon = function(who) {
   let response = {msg:""};
   if (who.runes.flames) {
-    response["msg"] = "You step on the platform bearing the symbol of the Rune of Flames. Your own marking burns in sympathy, and the barrier ahead dissolves.";
     let barrier = who.getHomeMap().getTile(50,51).getTopFeature();
-    who.getHomeMap().deleteThing(barrier);
-    DUCamera.DrawOne(who.getHomeMap(),50,51);
+    if (barrier) {
+      response["msg"] = "You step on the platform bearing the symbol of the Rune of Flames. Your own marking burns in sympathy, and the barrier ahead dissolves.";
+      who.getHomeMap().deleteThing(barrier);
+      DUCamera.DrawOne(who.getHomeMap(),50,51);
+    }
   } else {
     response["msg"] = "You step on the platform bearing a runic symbol. You have the sense of being analyzed... and found wanting.";
   }
@@ -16088,7 +16097,7 @@ function AdelusLetterTile() {
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.desc = "letter";
   this.prefix = "a";
-  this.contents = "<span class='conv'>Dearest Adelus,</span>%%<span class='conv'>Please visit when you can. I will admit that I have made the way difficult, for I do not wish other visitors, so let these instructions lay out a map for you.</span>%%<span class='conv'>When you enter World's Ending, you must create the sunset, and then walk with the light at your back. Close your eyes, and the wall will let you pass.</span>%%<span class='conv'>In the next chamber, go through the hallways in this order: far right, near right, mid left.</span>%%<span class='conv'>This will bring you to me. And once you are here...</span>%%...The rest of the letter is embarrassingly personal. You put it away.";
+  this.contents = "<span class='conv'>Dearest Adelus,</span>%%<span class='conv'>Please visit when you can. I will admit that I have made the way difficult, for I do not wish other visitors, so let these instructions lay out a map for you.</span>%%<span class='conv'>When you enter World's Ending, you must create the sunset, and then walk with the light at your back. Close your eyes, and the wall will let you pass.</span>%%<span class='conv'>In the next chamber, go through the hallways in this order: far right, near right, mid left, as seen from where you first enter.</span>%%<span class='conv'>This will bring you to me. And once you are here...</span>%%...The rest of the letter is embarrassingly personal. You put it away.";
   this.longdesc = "A letter from Natassa to Adelus the bard.";
 }
 AdelusLetterTile.prototype = new BookItemObject();
@@ -16699,7 +16708,11 @@ PotionItemObject.prototype.flamed = function() {
 
 PotionItemObject.prototype.getDesc = function() {
   if (DU.gameflags.getFlag("potionsrevealed") == "roguelike") {
-    return  DU.gameflags.potionmatrix[this.getName()].desc;
+    if (DU.gameflags.getFlag(this.knowsflag)) {
+      return `${DU.gameflags.potionmatrix[this.getName()].desc} (${this.shortdesc})`;
+    } else {
+      return  DU.gameflags.potionmatrix[this.getName()].desc;
+    }
   } else {
     return this.desc;
   }
@@ -16763,6 +16776,8 @@ function GreenPotionTile() {
   this.spritexoffset = -7*32;
   this.spriteyoffset = -21*32;
   this.usedesc = "Drink it, or throw it at something.";
+  this.knowsflag = "knowsgreenpotion";
+  this.shortdesc = "Poison";
 }
 GreenPotionTile.prototype = new PotionItemObject();
 
@@ -16777,7 +16792,7 @@ GreenPotionTile.prototype.getLongDesc = function() {
   if (DU.gameflags.getFlag("knowsgreenpotion") || (DU.gameflags.getFlag("potionsrevealed") == "all")) {
     return "A Poison potion.";
   }
-  return `${this.getPrefix().toUpper()} ${this.getDesc()}.`;
+  return `${this.getPrefix().charAt(0).toUpperCase()}${this.getPrefix().slice(1)} ${this.getDesc()}.`;
 }
 
 GreenPotionTile.prototype.flamed = function() {
@@ -16882,6 +16897,8 @@ function DarkGreenPotionTile() {
   this.spriteyoffset = -21*32;
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.usedesc = "Drink it.";
+  this.knowsflag = "knowsdarkgreenpotion";
+  this.shortdesc = "Alacrity";
 }
 DarkGreenPotionTile.prototype = new PotionItemObject();
 
@@ -16889,7 +16906,7 @@ DarkGreenPotionTile.prototype.getLongDesc = function() {
   if (DU.gameflags.getFlag("knowsdarkgreenpotion") || (DU.gameflags.getFlag("potionsrevealed") == "all")) {
     return "An Alacrity potion.";
   }
-  return `${this.getPrefix().toUpper()} ${this.getDesc()}.`;
+  return `${this.getPrefix().charAt(0).toUpperCase()}${this.getPrefix().slice(1)} ${this.getDesc()}.`;
 }  
 
 DarkGreenPotionTile.prototype.use = function(who) {
@@ -16913,6 +16930,8 @@ function SilverPotionTile() {
   this.spriteyoffset = -22*32;
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.usedesc = "Drink it.";
+  this.knowsflag = "knowssilverpotion";
+  this.shortdesc = "Strength";
 }
 SilverPotionTile.prototype = new PotionItemObject();
 
@@ -16920,7 +16939,7 @@ SilverPotionTile.prototype.getLongDesc = function() {
   if (DU.gameflags.getFlag("knowssilverpotion") || (DU.gameflags.getFlag("potionsrevealed") == "all")) {
     return "A Strength potion.";
   }
-  return `${this.getPrefix().toUpper()} ${this.getDesc()}.`;
+  return `${this.getPrefix().charAt(0).toUpperCase()}${this.getPrefix().slice(1)} ${this.getDesc()}.`;
 }
 
 SilverPotionTile.prototype.use = function(who) {
@@ -16958,6 +16977,8 @@ function PinkPotionTile() {
   this.spriteyoffset = -22*32;
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.usedesc = "Drink it.";
+  this.knowsflag = "knowspinkpotion";
+  this.shortdesc = "Dexterity";
 }
 PinkPotionTile.prototype = new PotionItemObject();
 
@@ -16965,7 +16986,7 @@ PinkPotionTile.prototype.getLongDesc = function() {
   if (DU.gameflags.getFlag("knowspinkpotion") || (DU.gameflags.getFlag("potionsrevealed") == "all")) {
     return "A Dexterity potion.";
   }
-  return `${this.getPrefix().toUpper()} ${this.getDesc()}.`;
+  return `${this.getPrefix().charAt(0).toUpperCase()}${this.getPrefix().slice(1)} ${this.getDesc()}.`;
 }
 
 PinkPotionTile.prototype.use = function(who) {
@@ -17003,6 +17024,8 @@ function GreyPotionTile() {
   this.spriteyoffset = -23*32;
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.usedesc = "Drink it.";
+  this.knowsflag = "knowsgreypotion";
+  this.shortdesc = "Intelligence";
 }
 GreyPotionTile.prototype = new PotionItemObject();
 
@@ -17010,7 +17033,7 @@ GreyPotionTile.prototype.getLongDesc = function() {
   if (DU.gameflags.getFlag("knowsgreypotion") || (DU.gameflags.getFlag("potionsrevealed") == "all")) {
     return "An Intelligence potion.";
   }
-  return `${this.getPrefix().toUpper()} ${this.getDesc()}.`;
+  return `${this.getPrefix().charAt(0).toUpperCase()}${this.getPrefix().slice(1)} ${this.getDesc()}.`;
 }
 
 GreyPotionTile.prototype.use = function(who) {
@@ -17049,6 +17072,8 @@ function BrownPotionTile() {
   this.spriteyoffset = -22*32;
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.usedesc = "Drink it.";
+  this.knowsflag = "knowsbrownpotion";
+  this.shortdesc = "Greater Mana";
 }
 BrownPotionTile.prototype = new PotionItemObject();
 
@@ -17056,7 +17081,7 @@ BrownPotionTile.prototype.getLongDesc = function() {
   if (DU.gameflags.getFlag("knowsbrownpotion") || (DU.gameflags.getFlag("potionsrevealed") == "all")) {
     return "A Greater Mana potion.";
   }
-  return `${this.getPrefix().toUpper()} ${this.getDesc()}.`;
+  return `${this.getPrefix().charAt(0).toUpperCase()}${this.getPrefix().slice(1)} ${this.getDesc()}.`;
 }
 
 BrownPotionTile.prototype.use = function(who) {
@@ -17082,6 +17107,8 @@ function RedPotionTile() {
   this.spriteyoffset = -22*32;
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.usedesc = "Drink it.";
+  this.knowsflag = "knowsredpotion";
+  this.shortdesc = "Cure";
 }
 RedPotionTile.prototype = new PotionItemObject();
 
@@ -17089,7 +17116,7 @@ RedPotionTile.prototype.getLongDesc = function() {
   if (DU.gameflags.getFlag("knowsredpotion") || (DU.gameflags.getFlag("potionsrevealed") == "all")) {
     return "A Cure potion.";
   }
-  return `${this.getPrefix().toUpper()} ${this.getDesc()}.`;
+  return `${this.getPrefix().charAt(0).toUpperCase()}${this.getPrefix().slice(1)} ${this.getDesc()}.`;
 }
 
 RedPotionTile.prototype.use = function(who) {
@@ -17116,6 +17143,8 @@ function WhitePotionTile() {
   this.spriteyoffset = -21*32;
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.usedesc = "Drink it.";
+  this.knowsflag = "knowswhitepotion";
+  this.shortdesc = "Light";
 }
 WhitePotionTile.prototype = new PotionItemObject();
 
@@ -17123,7 +17152,7 @@ WhitePotionTile.prototype.getLongDesc = function() {
   if (DU.gameflags.getFlag("knowswhitepotion") || (DU.gameflags.getFlag("potionsrevealed") == "all")) {
     return "A Light potion.";
   }
-  return `${this.getPrefix().toUpper()} ${this.getDesc()}.`;
+  return `${this.getPrefix().charAt(0).toUpperCase()}${this.getPrefix().slice(1)} ${this.getDesc()}.`;
 }
 
 WhitePotionTile.prototype.use = function(who) {
@@ -17147,6 +17176,8 @@ function YellowPotionTile() {
   this.spriteyoffset = -22*32;
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.usedesc = "Drink it.";
+  this.knowsflag = "knowsyellowpotion";
+  this.shortdesc = "Lesser Heal";
 }
 YellowPotionTile.prototype = new PotionItemObject();
 
@@ -17154,7 +17185,7 @@ YellowPotionTile.prototype.getLongDesc = function() {
   if (DU.gameflags.getFlag("knowsyellowpotion") || (DU.gameflags.getFlag("potionsrevealed") == "all")) {
     return "A Lesser Heal potion.";
   }
-  return `${this.getPrefix().toUpper()} ${this.getDesc()}.`;
+  return `${this.getPrefix().charAt(0).toUpperCase()}${this.getPrefix().slice(1)} ${this.getDesc()}.`;
 }
 
 YellowPotionTile.prototype.use = function(who) {
@@ -17178,6 +17209,8 @@ function BurntUmberPotionTile() {
   this.spriteyoffset = -55*32;
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.usedesc = "Drink it.";
+  this.knowsflag = "knowsburntumberpotion";
+  this.shortdesc = "Resist Magic";
 }
 BurntUmberPotionTile.prototype = new PotionItemObject();
 
@@ -17185,7 +17218,7 @@ BurntUmberPotionTile.prototype.getLongDesc = function() {
   if (DU.gameflags.getFlag("knowsburntumberpotion") || (DU.gameflags.getFlag("potionsrevealed") == "all")) {
     return "A Resist Magic potion.";
   }
-  return `${this.getPrefix().toUpper()} ${this.getDesc()}.`;
+  return `${this.getPrefix().charAt(0).toUpperCase()}${this.getPrefix().slice(1)} ${this.getDesc()}.`;
 }
 
 BurntUmberPotionTile.prototype.use = function(who) {
@@ -17215,6 +17248,8 @@ function PurplePotionTile() {
   this.spriteyoffset = -22*32;
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.usedesc = "Drink it.";
+  this.knowsflag = "knowspurplepotion";
+  this.shortdesc = "Protection";
 }
 PurplePotionTile.prototype = new PotionItemObject();
 
@@ -17222,7 +17257,7 @@ PurplePotionTile.prototype.getLongDesc = function() {
   if (DU.gameflags.getFlag("knowspurplepotion") || (DU.gameflags.getFlag("potionsrevealed") == "all")) {
     return "A Protection potion.";
   }
-  return `${this.getPrefix().toUpper()} ${this.getDesc()}.`;
+  return `${this.getPrefix().charAt(0).toUpperCase()}${this.getPrefix().slice(1)} ${this.getDesc()}.`;
 }
 
 PurplePotionTile.prototype.use = function(who) {
@@ -17246,6 +17281,8 @@ function BlackPotionTile() {
   this.spriteyoffset = -21*32;
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.usedesc = "Drink it.";
+  this.knowsflag = "knowsblackpotion";
+  this.shortdesc = "Bless";
 }
 BlackPotionTile.prototype = new PotionItemObject();
 
@@ -17253,7 +17290,7 @@ BlackPotionTile.prototype.getLongDesc = function() {
   if (DU.gameflags.getFlag("knowsblackpotion") || (DU.gameflags.getFlag("potionsrevealed") == "all")) {
     return "A Bless potion.";
   }
-  return `${this.getPrefix().toUpper()} ${this.getDesc()}.`;
+  return `${this.getPrefix().charAt(0).toUpperCase()}${this.getPrefix().slice(1)} ${this.getDesc()}.`;
 }
 
 BlackPotionTile.prototype.use = function(who) {
@@ -17277,6 +17314,8 @@ function BluePotionTile() {
   this.spriteyoffset = -22*32;
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.usedesc = "Drink it.";
+  this.knowsflag = "knowsbluepotion";
+  this.shortdesc = "Heal";
 }
 BluePotionTile.prototype = new PotionItemObject();
 
@@ -17284,7 +17323,7 @@ BluePotionTile.prototype.getLongDesc = function() {
   if (DU.gameflags.getFlag("knowsbluepotion") || (DU.gameflags.getFlag("potionsrevealed") == "all")) {
     return "A Heal potion.";
   }
-  return `${this.getPrefix().toUpper()} ${this.getDesc()}.`;
+  return `${this.getPrefix().charAt(0).toUpperCase()}${this.getPrefix().slice(1)} ${this.getDesc()}.`;
 }
 
 BluePotionTile.prototype.use = function(who) {
@@ -17308,6 +17347,8 @@ function DeepBluePotionTile() {
   this.spriteyoffset = -21*32;
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.usedesc = "Drink it.";
+  this.knowsflag = "knowsdeepbluepotion";
+  this.shortdesc = "Ethereal Vision";
 }
 DeepBluePotionTile.prototype = new PotionItemObject();
 
@@ -17315,7 +17356,7 @@ DeepBluePotionTile.prototype.getLongDesc = function() {
   if (DU.gameflags.getFlag("knowsdeepbluepotion") || (DU.gameflags.getFlag("potionsrevealed") == "all")) {
     return "An Ethereal Vision potion.";
   }
-  return `${this.getPrefix().toUpper()} ${this.getDesc()}.`;
+  return `${this.getPrefix().charAt(0).toUpperCase()}${this.getPrefix().slice(1)} ${this.getDesc()}.`;
 }
 
 DeepBluePotionTile.prototype.use = function(who) {
@@ -17338,6 +17379,8 @@ function OrangePotionTile() {
   this.spriteyoffset = -22*32;
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.usedesc = "Drink it.";
+  this.knowsflag = "knowsorangepotion";
+  this.shortdesc = "Mana";
 }
 OrangePotionTile.prototype = new PotionItemObject();
 
@@ -17345,7 +17388,7 @@ OrangePotionTile.prototype.getLongDesc = function() {
   if (DU.gameflags.getFlag("knowsorangepotion") || (DU.gameflags.getFlag("potionsrevealed") == "all")) {
     return "A Mana potion.";
   }
-  return `${this.getPrefix().toUpper()} ${this.getDesc()}.`;
+  return `${this.getPrefix().charAt(0).toUpperCase()}${this.getPrefix().slice(1)} ${this.getDesc()}.`;
 }
 
 OrangePotionTile.prototype.use = function(who) {
@@ -17374,6 +17417,8 @@ function TanPotionTile() {
   this.spriteyoffset = -22*32;
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.usedesc = "Drink it.";
+  this.knowsflag = "knowstanpotion";
+  this.shortdesc = "Iron Flesh";
 }
 TanPotionTile.prototype = new PotionItemObject();
 
@@ -17381,7 +17426,7 @@ TanPotionTile.prototype.getLongDesc = function() {
   if (DU.gameflags.getFlag("knowstanpotion") || (DU.gameflags.getFlag("potionsrevealed") == "all")) {
     return "An Iron Flesh potion.";
   }
-  return `${this.getPrefix().toUpper()} ${this.getDesc()}.`;
+  return `${this.getPrefix().charAt(0).toUpperCase()}${this.getPrefix().slice(1)} ${this.getDesc()}.`;
 }
 
 TanPotionTile.prototype.use = function(who) {
