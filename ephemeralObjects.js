@@ -2182,14 +2182,14 @@ WindChangeTile.prototype.endEffect = function(silent) {
 
 function WindChangeGetDesc(wx,wy) {
   if ((wx === 0) && (wy === 0)) { return "  "; }
-  if ((wx === 1) && (wy === 0)) { return "Wind from the west."; }
-  if ((wx === 2) && (wy === 0)) { return "Strong wind from the west."; }
-  if ((wx === -1) && (wy === 0)) { return "Wind from the east."; }
-  if ((wx === -2) && (wy === 0)) { return "Strong wind from the east."; }
-  if ((wx === 0) && (wy === 1)) { return "Wind from the north."; }
-  if ((wx === 0) && (wy === 2)) { return "Strong wind from the north."; }
-  if ((wx === 0) && (wy === -1)) { return "Wind from the south."; }
-  if ((wx === 0) && (wy === -2)) { return "Strong wind from the south."; }
+  if ((wx === 1) && (wy === 0)) { return "West wind"; }
+  if ((wx === 2) && (wy === 0)) { return "Strong west wind"; }
+  if ((wx === -1) && (wy === 0)) { return "East wind"; }
+  if ((wx === -2) && (wy === 0)) { return "Strong east wind"; }
+  if ((wx === 0) && (wy === 1)) { return "North wind"; }
+  if ((wx === 0) && (wy === 2)) { return "Strong north wind"; }
+  if ((wx === 0) && (wy === -1)) { return "South wind"; }
+  if ((wx === 0) && (wy === -2)) { return "Strong south wind"; }
   return "  "; 
 }
 
