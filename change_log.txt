@@ -1,4 +1,22 @@
 
+v 0.12.7
+ * Permenance consumes mana
+ * Fix to Lance dialog if Rhys has taken the Stone
+ * Changed roguelike potions to show the potion effect in parens if you know what it is
+
+v 0.12.6
+ * The shovel disappears when you are done with it
+ * Something hitting an enemy for 0 damage now reports "No damage" 
+ * Fixed bug with the lava that gets spit out by magma lizards
+ * Fixed yet another stupid typo with the roguelike potions
+ * Casting successive Wind Changes now works properly
+ * Infusing Wind Change now works better
+ * Automap bugs if you gain the map late fixed
+ * Made the jumping-off spot in the tower on the plane of Air more obvious
+ * Ethereal Travel now works from all extra-planar locations
+ * Fixed the graphic for the Winds platform in the Ethereal
+ * Rearranged the ruins of Castle dea Hildendain such that Warduke cannot be assassinated by casting spells at him through the cracks
+
 v 0.12.5
  * Trying to use a ladder/stair/etc when something is standing on the destination now successfully pushes them off
  * Some textual fixes

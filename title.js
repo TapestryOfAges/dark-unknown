@@ -139,17 +139,17 @@ function page_pre_zero() {
       let changelog = document.getElementById("changelog");
       if (changelog) {
         changelog.innerHTML = `<p class='charcreate'>CHANGELOG:</p><ul style='margin-top:0px>`;
-        changelog.innerHTML += `<li class='changelog'>Trying to use a ladder/stair/etc when something is standing on the destination now successfully pushes them off</li>`;
-        changelog.innerHTML += `<li class='changelog'>Grotto beginning lever cannot be used more than once</li>`;
-        changelog.innerHTML += `<li class='changelog'>Smite's check for friendlies works even if the caster is an enemy</li>`;
-        changelog.innerHTML += `<li class='changelog'>Empower no longer works with extra reagents in the mortar</li>`;
-        changelog.innerHTML += `<li class='changelog'>You can no longer put more reagents in the mortar than the UI can fix</li>`;
-        changelog.innerHTML += `<li class='changelog'>Plane of Air: you can no longer Blink outside the borders of where the winds can take you</li>`;
-        changelog.innerHTML += `<li class='changelog'>Being attacked makes you stop Waiting, if you weren't already stopping due to proximity</li>`;
-        changelog.innerHTML += `<li class='changelog'>After completing the Great Abyss, it tells you that your max mana has doubled</li>`;
-        changelog.innerHTML += `<li class='changelog'>ESC while watching the intro no longer glitches</li>`;
-        changelog.innerHTML += `<li class='changelog'>Main Menu attract screen fully redone</li>`;
-        changelog.innerHTML += `<li class='changelog'>Trying to stay at the inn in Beldskae after [Redacted] no longer causes a crash</li>`;
+        changelog.innerHTML += `<li class='changelog'>The shovel disappears when you are done with it</li>`;
+        changelog.innerHTML += `<li class='changelog'>Something hitting an enemy for 0 damage now reports "No damage"</li>`;
+        changelog.innerHTML += `<li class='changelog'>Fixed bug with the lava that gets spit out by magma lizards</li>`;
+        changelog.innerHTML += `<li class='changelog'>Fixed yet another stupid typo with the roguelike potions</li>`;
+        changelog.innerHTML += `<li class='changelog'>Casting successive Wind Changes now works properly</li>`;
+        changelog.innerHTML += `<li class='changelog'>Infusing Wind Change now works better</li>`;
+        changelog.innerHTML += `<li class='changelog'>Automap bugs if you gain the map late fixed</li>`;
+        changelog.innerHTML += `<li class='changelog'>Made the jumping-off spot in the tower on the plane of Air more obvious</li>`;
+        changelog.innerHTML += `<li class='changelog'>Rearranged the ruins of Castle dea Hildendain such that Warduke cannot be assassinated by casting spells at him through the cracks</li>`;
+        changelog.innerHTML += `<li class='changelog'>Ethereal Travel now works from all extra-planar locations</li>`;
+        changelog.innerHTML += `<li class='changelog'>Fixed the graphic for the Winds platform in the Ethereal</li>`;
         changelog.innerHTML += `</ul>`;
       }
     }
