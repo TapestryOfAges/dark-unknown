@@ -4427,6 +4427,9 @@ function DisplayInventory(restrictTo) {
     document.getElementById('inv_image').style.backgroundPosition = showgraphic[2] + "px " + showgraphic[3] + "px";
     let descname = inventorylist[invselect].getDesc();
     descname = descname.charAt(0).toUpperCase() + descname.slice(1);
+    if (inventorylist[invselect].checkType("Potion")) {  
+      descname = descname.replace(/ \(.*\)/,"");
+    }
     document.getElementById('inv_name').innerHTML = descname;
     if (inventorylist[invselect].getQuantity() > 1) {
       document.getElementById('inv_name').innerHTML += " (" + inventorylist[invselect].getQuantity() + ")"; 
