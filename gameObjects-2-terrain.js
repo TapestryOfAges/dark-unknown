@@ -3768,23 +3768,34 @@ AirPlaneTile.prototype.idle = function(who) {
     if (who.lastwindx) { dirx = who.lastwindx; }
     if (who.lastwindy) { diry = who.lastwindy; }
   }
-  let desttile = who.getHomeMap().getTile(who.getx() + dirx, who.gety() + diry);
-  if (desttile.getTerrain().blockwind) { 
-//    console.log(`Wind blowing someone into X.`);
-    return; 
+
+  let mult = 1;
+  if ((Math.abs(dirx) === 2) || (Math.abs(diry) === 2)) {
+    mult = 2;
+    dirx = dirx/2;
+    diry = diry/2;
+    console.log(dirx + "," + diry);
   }
 
-  if (desttile.canMoveHere(who.getMovetype()).canmove) {
-    who.windblown = 1;
-    who.moveMe(dirx,diry);
-    delete who.windblown;
-    who.lastwindx = dirx;
-    who.lastwindy = diry;
-    let newloc = {};
-    newloc.map = who.getHomeMap().getName();
-    newloc.x = who.getx();
-    newloc.y = who.gety();
-    who.setLastLocation(newloc);
+  for (let i=1;i<=mult;i++) {
+    let desttile = who.getHomeMap().getTile(who.getx() + dirx, who.gety() + diry);
+    if (desttile.getTerrain().blockwind) { 
+  //    console.log(`Wind blowing someone into X.`);
+      return; 
+    }
+
+    if (desttile.canMoveHere(who.getMovetype()).canmove) {
+      who.windblown = 1;
+      who.moveMe(dirx,diry);
+      delete who.windblown;
+      who.lastwindx = dirx;
+      who.lastwindy = diry;
+      let newloc = {};
+      newloc.map = who.getHomeMap().getName();
+      newloc.x = who.getx();
+      newloc.y = who.gety();
+      who.setLastLocation(newloc);
+    }
   }
 
 }
