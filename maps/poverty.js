@@ -351,7 +351,9 @@ mappages["poverty2"].editorLabels = '{}';
 mappages["poverty2"].onload = function(mapref) {
   if ((gamestate.getMode() !== "loadgame") && (!DU.gameflags.getFlag("editor"))) {
     if (!DU.gameflags.getFlag("visited_poverty2")) {
-      mapmagic["poverty2"] = JSON.parse(JSON.stringify(mapmagic["poverty2"]));
+      if (mapmagic.hasOwnProperty("poverty")){
+        mapmagic["poverty2"] = JSON.parse(JSON.stringify(mapmagic["poverty"]));
+      }
       DU.gameflags.setFlag("visited_poverty2",1);
     }
     let npcs = mapref.npcs.getAll();
