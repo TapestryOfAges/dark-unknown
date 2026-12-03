@@ -1396,7 +1396,7 @@ magic[SPELL_WIND_CHANGE_LEVEL][SPELL_WIND_CHANGE_ID].executeSpell = function(cas
   targetCursor.spelldetails = { caster: caster, infused: infused, free: free, targettype: "dir"};
 
   resp["txt"] = "";
-  resp["input"] = "&gt; Choose direction- ";
+  resp["input"] = "&gt; Choose direction wind will come from- ";
   resp["fin"] = 4;
   gamestate.setMode("choosedir");
   return resp;
@@ -1435,6 +1435,10 @@ function PerformWindChange(caster,infused,free,tgt) {
   if (dir === "east") { wce.winddirx = -1*windstrength; wce.winddiry = 0; }
   if (dir === "north") { wce.winddirx = 0; wce.winddiry = windstrength; }
   if (dir === "south") { wce.winddirx = 0; wce.winddiry = -1*windstrength; }
+
+  let oldwc = caster.getSpellEffectsByName("WindChange");
+  if (oldwc) { oldwc.endEffect(1); }
+
   caster.addSpellEffect(wce);
   DrawCharFrame();
   return resp;
@@ -4686,7 +4690,7 @@ function PerformCharm(caster, infused, free, tgt) {
 // Ethereal Travel
 magic[SPELL_ETHEREAL_TRAVEL_LEVEL][SPELL_ETHEREAL_TRAVEL_ID].getLongDesc = function() {
   let mymap = PC.getHomeMap().getName();
-  if ((mymap === "waterplane") || (mymap === "airplane") || (mymap === "earthplane") || (mymap === "fireplane")) {
+  if (mymap.includes("ether") || mymap.includes("plane") || mymap.includes("airtower")) {
     return "This spell will return you to the Planar Gate.";
   }
   return "If cast while standing next to a Planar Gate, while holding a primed Planar Key, this spell will cause the gate to open.";
@@ -4741,7 +4745,7 @@ magic[SPELL_ETHEREAL_TRAVEL_LEVEL][SPELL_ETHEREAL_TRAVEL_ID].executeSpell = func
       retval["txt"] = "You need to be standing near a Planar Gate.";
       return retval;
     }
-  } else if (caster.getHomeMap().getName().includes("ether") || caster.getHomeMap().getName().includes("plane")) {
+  } else if (caster.getHomeMap().getName().includes("ether") || caster.getHomeMap().getName().includes("plane") || caster.getHomeMap().getName().includes("airtower")) {
     let destmap = DU.maps.addMap("asharden3");
     PlayCastSound(caster,"sfx_teleport");  
     TravelByMoongate(caster,"red", destmap, 27, 19);
@@ -5363,6 +5367,13 @@ function PerformPermanence(caster, infused, free, tgt) {
     let effect = PC.getSpellEffectsByName(optionarr[idx]);
     PC.removeFromInventory(PC.checkInventory("MandrakeRoot"));
     effect.setExpiresTime(-1);
+
+    if (!free) {
+      let mana = this.getManaCost(infused);
+      CastSpellMana(caster,mana);
+      DebugWrite("magic", "Spent " + mana + " mana.<br />");
+    }
+
     retval["txt"] = `The ${effect.getDesc()} spell has been rendered permanent.`;
   } else {
     retval["fin"] = 0;
