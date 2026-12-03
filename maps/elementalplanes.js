@@ -6599,7 +6599,8 @@ mappages["airtowerroof"].features[37] = {name : 'CrenellationNEInner', x : 5, y 
 mappages["airtowerroof"].features[38] = {name : 'CrenellationNEInner', x : 6, y : 12};
 mappages["airtowerroof"].features[39] = {name : 'LadderDown', x : 8, y : 8, entermap : 'airtower2', enterx : 8, entery : 8};
 mappages["airtowerroof"].features[40] = {name : 'WalkOnAirTower', x : 2, y : 8};
-
+mappages["airtowerroof"].features[41] = {name : 'Fountain', x : 4, y : 7};
+mappages["airtowerroof"].features[42] = {name : 'Fountain', x : 4, y : 9};
 
 mappages["airtowerroof"].npcs = [];
 
