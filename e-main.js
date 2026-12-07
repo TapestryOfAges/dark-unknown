@@ -11,6 +11,8 @@ if (require('electron-squirrel-startup')) app.quit();    // electron forge docs 
                                                         
 const savePath = path.join(`${__dirname}`,'..','..','saves');
 const docsPath = path.join(`${__dirname}`,'..','..','docs');
+const sfxPath = path.join(`${__dirname}`,'sfx');
+const musicPath = path.join(`${__dirname}`,'music');
 
 let mainWindow = null;
 let debugWindow = null;
@@ -200,4 +202,12 @@ app.on('window-all-closed', () => {
 //  mainWindow.webContents.openDevTools();
 //});
 
+ipcMain.on('load_audio', function(event,idx) {
+  let content = fs.readFileSync(`${sfxPath}/${idx}`);
+  mainWindow.webContents.send('sendAudio', content);
+});
 
+ipcMain.on('load_music', function(event,idx) {
+  let content = fs.readFileSync(`${musicPath}/${idx}`);
+  mainWindow.webContents.send('sendMusic', content);
+});
