@@ -4043,7 +4043,7 @@ function CheckEmpowerReagents(which) {
   let recipes = {};
 
   recipes.PerfectRuby = { MandrakeRoot: 1, Mistletoe: 1, SpiderSilk: 1, VolcanicAsh: 1, FrozenSunlight: 1};
-  recipes.YewWand = { SpiderSilk: 1, LightningWood: 1 };
+  recipes.YewWand = { SpiderSilk: 1, LightningWood: 1, CoralVoid: 1 };
   recipes.DecorativeArmor = {MandrakeRoot:1, SpiderSilk: 1, BindersMoss: 1};
   recipes.Voidstone = {SpiderSilk: 1, CoralVoid: 1, BottledEther: 1, MandrakeRoot: 1};
   recipes.UnenchantedSword1 = { MandrakeRoot: 1, SpiderSilk: 1, LightningWood: 1};
@@ -5983,92 +5983,6 @@ function TravelByMoongate(who,color,destmap,destx,desty) {
   }, 1500);  // duration of gate coming up
 }
 
-function TravelByMoongateOld(who, color, destmap, destx, desty) {
-  let tol = 300;
-  let graphicarray = [];
-  graphicarray[0] = "moongate.gif";
-  graphicarray[1] = "spacer.gif";
-  graphicarray[2] = 0;
-  graphicarray[3] = -32;
-  if (color === "red") { graphicarray[2] = -32; }
-  
-  let oldgraphic = who.getGraphicArray();
-  // play sound effect
-  who.setGraphicArray(graphicarray);
-  DUCamera.DrawOne(who.getHomeMap(), who.getx(), who.gety());
-  //DrawMainFrame("one", who.getHomeMap(), who.getx(), who.gety());
-  setTimeout(function() {
-    graphicarray[3] += 8;
-    who.setGraphicArray(graphicarray);
-    DUCamera.DrawOne(who.getHomeMap(), who.getx(), who.gety());
-    //DrawMainFrame("one", who.getHomeMap(), who.getx(), who.gety());
-    setTimeout(function() {
-      graphicarray[3] += 8;
-      who.setGraphicArray(graphicarray);
-      DUCamera.DrawOne(who.getHomeMap(), who.getx(), who.gety());
-      //DrawMainFrame("one", who.getHomeMap(), who.getx(), who.gety());
-      setTimeout(function() {
-        graphicarray[3] += 8;
-        who.setGraphicArray(graphicarray);
-        DUCamera.DrawOne(who.getHomeMap(), who.getx(), who.gety());
-        //DrawMainFrame("one", who.getHomeMap(), who.getx(), who.gety());
-        setTimeout(function() {
-          graphicarray[3] += 8; // at this point it should be 0
-          who.setGraphicArray(graphicarray);
-          DUCamera.DrawOne(who.getHomeMap(), who.getx(), who.gety());
-          //DrawMainFrame("one", who.getHomeMap(), who.getx(), who.gety());
-          setTimeout(function() {
-            who.setGraphicArray(["spacer.gif","spacer.gif",0,0]);
-            DUCamera.DrawOne(who.getHomeMap(), who.getx(), who.gety());
-            //DrawMainFrame("one", who.getHomeMap(), who.getx(), who.gety());
-            setTimeout(function() {
-              MoveBetweenMaps(who,who.getHomeMap(), destmap, destx, desty);
-              DUCamera.Draw(who.getHomeMap(), who.getx(), who.gety(),PC);
-              //DrawMainFrame("draw", who.getHomeMap(), who.getx(), who.gety());
-              setTimeout(function() {
-                who.setGraphicArray(graphicarray);
-                DUCamera.DrawOne(who.getHomeMap(), who.getx(), who.gety());
-                //DrawMainFrame("one", who.getHomeMap(), who.getx(), who.gety());
-                setTimeout(function() {
-                  graphicarray[3] -= 8;
-                  who.setGraphicArray(graphicarray);
-                  DUCamera.DrawOne(who.getHomeMap(), who.getx(), who.gety());
-                  //DrawMainFrame("one", who.getHomeMap(), who.getx(), who.gety());
-                  setTimeout(function() {
-                    graphicarray[3] -= 8;
-                    who.setGraphicArray(graphicarray);
-                    DUCamera.DrawOne(who.getHomeMap(), who.getx(), who.gety());
-                    //DrawMainFrame("one", who.getHomeMap(), who.getx(), who.gety());
-                    setTimeout(function() {
-                      graphicarray[3] -= 8;
-                      who.setGraphicArray(graphicarray);
-                      DUCamera.DrawOne(who.getHomeMap(), who.getx(), who.gety());
-                      //DrawMainFrame("one", who.getHomeMap(), who.getx(), who.gety());
-                      setTimeout(function() {
-                        graphicarray[3] -= 8;
-                        who.setGraphicArray(graphicarray);
-                        DUCamera.DrawOne(who.getHomeMap(), who.getx(), who.gety());
-                        //DrawMainFrame("one", who.getHomeMap(), who.getx(), who.gety());
-                        setTimeout(function() {
-                          who.setGraphicArray(oldgraphic);
-                          DUCamera.DrawOne(who.getHomeMap(), who.getx(), who.gety());
-                          //DrawMainFrame("one", who.getHomeMap(), who.getx(), who.gety());
-                          DrawTopbarFrame("<p>" + PC.getHomeMap().getDesc() + "</p>");  
-                          who.endTurn();  
-                        }, tol);
-                      }, tol);
-                    }, tol);
-                  }, tol);
-                }, tol);
-              }, tol);
-            }, tol);
-          }, tol);
-        }, tol);
-      }, tol); 
-    }, tol);
-  }, tol);
-  
-}
 
 
 let spellcount = {};
