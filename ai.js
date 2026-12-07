@@ -3970,7 +3970,33 @@ ais.Tharock = function(who) {
       //DrawMainFrame("one",who.getHomeMap(),tox,toy);
       delete who.timer;
     } else { who.timer++;}
-  } 
+  } else {
+    let npcs = who.getHomeMap().npcs.getAll();
+    let statue;
+    for (let i=0;i<npcs.length;i++) {
+      if (npcs[i].getName() === "LicheNPC") { 
+        // PC is fighting Tharock-statue
+        if ((PC.getx() >= 32) && (PC.getx() <= 34) && (PC.gety() >= 29) && (PC.gety() <= 30)) {
+          // PC is in treasure room
+          let feas = who.getHomeMap().getTile(33,28).getFeatures();
+          for (let j=0;j<feas.length;j++) {
+            if (feas[j].getName() === "Door") {
+              if (feas[j].open === 0) {
+                // PC is in treasure room and has closed the door behind them
+                maintext.addText("You hear a laugh from without... and suddenly the door explodes inwards!");
+                who.getHomeMap().deleteThing(feas[j]);
+                let arch = localFactory.createTile("Doorway");
+                who.getHomeMap().placeThing(33,28,arch);
+                ShowEffect(arch, 700, "static.gif", RED_SPLAT_X, RED_SPLAT_Y);
+                DUCamera.Draw(PC.getHomeMap(),PC.getx(),PC.gety(),PC);
+                maintext.drawTextFrame();
+              }
+            }
+          }
+        }
+      }
+    }
+  }
   return {fin:1};
 }
 
