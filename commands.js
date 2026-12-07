@@ -1864,13 +1864,15 @@ function PerformRuneChoice() {
 function PerformGet(who, getitem) {
   if (!getitem) {
     let localacre = who.getHomeMap().getTile(targetCursor.x,targetCursor.y);
-    getitem = localacre.features.getTop();
-    if (getitem && !getitem.checkType("Item")) {
-      let feas = localacre.features.getAll();
-      for (let i=feas.length-1;i>=0;i--) {
-        if (feas[i].checkType("Item")) {
-          getitem = feas[i];
-          break;
+    if (localacre !== "OoB") {
+      getitem = localacre.features.getTop();
+      if (getitem && !getitem.checkType("Item")) {
+        let feas = localacre.features.getAll();
+        for (let i=feas.length-1;i>=0;i--) {
+          if (feas[i].checkType("Item")) {
+            getitem = feas[i];
+            break;
+          }
         }
       }
     }
@@ -2073,6 +2075,7 @@ function FillInJournal() {
 function PerformPush(who) {
   let retval = {fin:3, input:"&gt;"};
   let localacre = who.getHomeMap().getTile(targetCursor.x,targetCursor.y);
+  if (localacre === "OoB") { retval["txt"] = "Nothing there."; return retval; }
   let blocker = localacre.getTopNPC();
   if (!blocker) { blocker = localacre.getTopPC(); }
   if (blocker) {
@@ -2105,7 +2108,10 @@ function PerformQuit() {
 
 function PerformSearch(who) {
   let localacre = who.getHomeMap().getTile(targetCursor.x,targetCursor.y);
-  let searched = localacre.features.getTop();
+  let searched;
+  if (localacre !== "OoB") {
+    searched = localacre.features.getTop();
+  }
   let retval = {fin:1};
   if (!searched) {
 		retval["txt"] = "Search: You find nothing there.";
