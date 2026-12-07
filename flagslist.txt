@@ -95,7 +95,6 @@ lvl* - reached level *
 rune_kings - has Rune
 rune_kings_1 - have gotten Rune, King hasn't remarked upon it yet, goes away once he does
 x_theory - you have asked Xavier about his theory.
-trusted_courier - you've delivered the message to the Prince
 endAct1 - Negate was cast and freed the prince
 act2 - black dragon has been killed
 prince_awake - prince has woken up and recovered
@@ -203,6 +202,8 @@ justice_flees - you have defeated Justice in her battleground
 rhys_return - Rhys returned to BDC
 rhys_stone - Rhys has asked you to find the Stone
 rhys_moved - set Rhys to final dialog and that he's moved in to BDC
+search_justice - rhys has suggested that you explore Justice's rooms
+got_tome_sight - you got the Tome of Sight from Justice's rooms
 rhys_summoned - the summoning has occurred  ** (endgame support)
 rhys_tired - set when Rhys finishes the summoning, cleared when he next sleeps
 beldskae_saved - You saved Beldskae
