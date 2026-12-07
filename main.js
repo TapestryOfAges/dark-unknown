@@ -13,7 +13,7 @@ let eidos = new Platonic();
 //var universe = new Object;
 
 let DU = {};
-DU.version = "0.12.6";
+DU.version = "0.12.7";
 
 let PC = new PCObject();
 DU.gamelength = 0;

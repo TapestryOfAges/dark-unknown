@@ -139,17 +139,17 @@ function page_pre_zero() {
       let changelog = document.getElementById("changelog");
       if (changelog) {
         changelog.innerHTML = `<p class='charcreate'>CHANGELOG:</p><ul style='margin-top:0px>`;
-        changelog.innerHTML += `<li class='changelog'>The shovel disappears when you are done with it</li>`;
-        changelog.innerHTML += `<li class='changelog'>Something hitting an enemy for 0 damage now reports "No damage"</li>`;
-        changelog.innerHTML += `<li class='changelog'>Fixed bug with the lava that gets spit out by magma lizards</li>`;
-        changelog.innerHTML += `<li class='changelog'>Fixed yet another stupid typo with the roguelike potions</li>`;
-        changelog.innerHTML += `<li class='changelog'>Casting successive Wind Changes now works properly</li>`;
-        changelog.innerHTML += `<li class='changelog'>Infusing Wind Change now works better</li>`;
-        changelog.innerHTML += `<li class='changelog'>Automap bugs if you gain the map late fixed</li>`;
-        changelog.innerHTML += `<li class='changelog'>Made the jumping-off spot in the tower on the plane of Air more obvious</li>`;
-        changelog.innerHTML += `<li class='changelog'>Rearranged the ruins of Castle dea Hildendain such that Warduke cannot be assassinated by casting spells at him through the cracks</li>`;
-        changelog.innerHTML += `<li class='changelog'>Ethereal Travel now works from all extra-planar locations</li>`;
-        changelog.innerHTML += `<li class='changelog'>Fixed the graphic for the Winds platform in the Ethereal</li>`;
+        changelog.innerHTML += `<li class='changelog'>Permanence consumes mana</li>`;
+        changelog.innerHTML += `<li class='changelog'>Searching Justice's room now has a quest entry</li>`;
+        changelog.innerHTML += `<li class='changelog'>Flame Blade no longer ends after use when made Permanent</li>`;
+        changelog.innerHTML += `<li class='changelog'>Lysander won't continue to appear after being put to rest</li>`;
+        changelog.innerHTML += `<li class='changelog'>Oracle correctly checks if you have an offering</li>`;
+        changelog.innerHTML += `<li class='changelog'>Liche will blow up the door if you try to hide behind it</li>`;
+        changelog.innerHTML += `<li class='changelog'>More people have info about Nightshade and Mistletoe</li>`;
+        changelog.innerHTML += `<li class='changelog'>Fixed required reagents for fixing the Wand</li>`;
+        changelog.innerHTML += `<li class='changelog'>Using a locked container when you have the key opens it automatically</li>`;
+        changelog.innerHTML += `<li class='changelog'>Giant groups have the correct art</li>`;
+        changelog.innerHTML += `<li class='changelog'>Added more bounds checking for Get, Search, Push</li>`;
         changelog.innerHTML += `</ul>`;
       }
     }

@@ -3,6 +3,23 @@ v 0.12.7
  * Permenance consumes mana
  * Fix to Lance dialog if Rhys has taken the Stone
  * Changed roguelike potions to show the potion effect in parens if you know what it is
+ * Suggestion that you search Justice's room now made a quest, since suggestion is in an unrepeatable dialog
+ * In addition, the orb is specifically called out there and in the quest, so you think to use it
+ * Flame Blade no longer can run out if made Permanent
+ * Lysander won't continue to turn up after being put to rest
+ * Oracle now checks that you actually have a sacrifice before taking it from you
+ * If you have the antiques and not the queen's offering, Oracle will now take that from you instead
+ * Queen will not give you her possessions if you no longer need them due to sacrificing antiques
+ * If you try to cheese the liche fight by closing yourself in the treasure room, the liche will now blow up the door
+ * More people have suggestions for Nightshade and Mistletoe
+ * Improved flow of dialog with Conrad
+ * Fixed required reagents to fix the Wand
+ * Kalli no longer hands out chits like candy
+ * Using a locked container while you have the key automatically unlocks it, making containers work the same as doors
+ * Gates from Return are no longer saved when you save your game
+ * Aithne should no longer hand out the same letter again
+ * Giant groups have the correct art
+ * Added bounds checking for Get, Search, and Push to prevent errors if you go off the edge of the map
 
 v 0.12.6
  * The shovel disappears when you are done with it
