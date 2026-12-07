@@ -969,7 +969,7 @@ function OpenContainer(opensound, lockedsound) {
   }
 
   this.use = function(who, fire) {
-    let retval = {}; 
+    let retval = {txt:""}; 
 
     if (this.usecheck) {
       let uchk = this.usecheck(who);
@@ -996,19 +996,27 @@ function OpenContainer(opensound, lockedsound) {
       }
     
     }
-    
+
     if ((typeof this.getLocked === "function") && !fire) {
       if (this.getLocked() == 1) {
-        retval["fin"] = 1;
         retval["txt"] = "Locked.";
-        if ((who === PC) && lockedsound) { DUPlaySound(lockedsound); }
-        return retval;
+        if (this.keyname && who.checkInventory(this.keyname)) {
+          retval["txt"] += `<br />You unlock the ${this.getDesc()} with your ${who.checkInventory(this.keyname).getDesc()}.<br />`;
+        } else {
+          retval["fin"] = 1;
+          if ((who === PC) && lockedsound) { DUPlaySound(lockedsound); }
+          return retval;
+        }
       }
       else if (this.getLocked() === 2){
-        retval["fin"] = 1;
         retval["txt"] = "Magically locked.";
-        if ((who === PC) && lockedsound) { DUPlaySound(lockedsound); }
-        return retval;
+        if (this.keyname && who.checkInventory(this.keyname)) {
+          retval["txt"] += `<br />You unlock the ${this.getDesc()} with your ${who.checkInventory(this.keyname).getDesc()}.<br />`;
+        } else {
+          retval["fin"] = 1;
+          if ((who === PC) && lockedsound) { DUPlaySound(lockedsound); }
+          return retval;
+        }
       }
     }
 
@@ -1049,7 +1057,7 @@ function OpenContainer(opensound, lockedsound) {
       }
       
       retval["fin"] = 1;
-      retval["txt"] = "It contains: ";
+      retval["txt"] += "It contains: ";
       let firstitem = 1;
       for (let i=0; i<this.container.length; i++) {
         let newitem = localFactory.createTile(this.container[i]);
@@ -1078,7 +1086,7 @@ function OpenContainer(opensound, lockedsound) {
     }
     else {
       retval["fin"] = 1;
-      retval["txt"] = "Empty.";
+      retval["txt"] += "Empty.";
     }
     
     if (this.showsearched) {
