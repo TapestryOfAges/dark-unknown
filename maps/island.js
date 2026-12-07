@@ -1905,10 +1905,8 @@ mappages["northlostcave"].onload = function(mapref) {
     if (DU.gameflags.getFlag("ghost_rest")) {
       let npcs = mapref.npcs.getAll();
       for (let i=0;i<npcs.length;i++) {
-        if (npcs[i].getAttitude() === "Friendly") {
-          mapref.deleteThing(npcs[i]);
-          DUTime.removeEntityFrom(npcs[i]);
-        }
+        mapref.deleteThing(npcs[i]);
+        DUTime.removeEntityFrom(npcs[i]);
       }
       let feas = mapref.features.getAll();
       for (let i=0;i<feas.length;i++) {
