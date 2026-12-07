@@ -265,6 +265,7 @@ questlist[115] = new Quest([], "Bury the Dead", "Lysander", "A cave", `The ghost
 questlist[116] = new Quest([], "Bring Asharden Voidstone", "Asharden", "Asharden's Tower", `You have brought Asharden Eshkaz's book, but to build the device described therein Asharden needs a piece of Voidstone from the Land of Lost Hope.`, `You have brought Asharden a piece of Voidstone, and he can build the portal.`, "side");
 questlist[117] = new Quest([], "Unsuitable Mortar", "-", "-", `You have tried to enchant the ruby and discovered that your tools are unsuited to an enchantment of that power. Speak to an artificer for advice.`, ``, "main");
 questlist[118] = new Quest([117], "Unsuitable Mortar", "Lynn", "Consolation", `You have tried to enchant the ruby and discovered that your tools are unsuited to an enchantment of that power. Lynn mentioned that Tharock was known to have used a mortar made of crystal that would be.`, ``, "main");
+questlist[119] = new Quest([], "Justice's Rooms", "Rhys", "Silverglate Keep", `Rhys has suggested that you search Justice's chambers. Lance believes the orb you found will reveal secrets there.`, `You have explored Justice's chambers.`, "main");
 
 // verbage for reference guide:
 // Not everything that you might think of as a "quest" will go in the log. And those that do, you will still need to take notes-
