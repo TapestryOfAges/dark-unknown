@@ -13288,6 +13288,7 @@ function TempMoongateTile() {
   this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
   this.prefix = "a";
   this.desc = "gate";
+  this.nosave = 1;
 
   ManualAnimation.call(this, { animstart: 0,
     animlength: 8,
@@ -15909,6 +15910,13 @@ function TomeOfSightTile() {
   this.longdesc = "The Tome of Sight. The leather cover is decorated with eye motifs.";
 }
 TomeOfSightTile.prototype = new BookItemObject();
+
+TomeOfSightTile.prototype.onGet = function(who) {
+  DU.gameflags.setFlag("got_tome_sight",1);
+  let q = questlog.findQuest(119);
+  if ((q > -1) && questlog.log[q].active && !questlog.log[q].replaced && !questlog.log[q].completed) { questlog.complete(119); }
+  return {};
+}
 
 function MapsAndLegendsTile() {
   //Graphics Upgraded
