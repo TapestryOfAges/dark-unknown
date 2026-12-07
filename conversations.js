@@ -1005,6 +1005,14 @@ OnConvTriggers["jharden_abyss"] = function(speaker,keyword) {
   door.unlockMe();
 }
 
+OnConvTriggers["search_justice"] = function(speaker,keyword) {
+  if (!DU.gameflags.getFlag("got_tome_sight")) {
+    questlog.activate(119);
+  } else {
+    questlog.complete(119);
+  }
+}
+
 OnConvTriggers["knows_severyn"] = function(speaker,keyword) {
   let locket = PC.checkInventory("GoldLocket");
   if (locket) {
@@ -1362,6 +1370,10 @@ OnConvTriggers["tyler_task"] = function(speaker,keyword) {
   maintext.addText("<span class='sysconv'>You no longer have one: report from Swainhil.</span>");
 }
 
+OnConvTriggers["infinite_scroll"] = function(speaker,keyword) {
+  questlog.complete(53);  // usually, will already be complete. But just in case you got here without triggering its completion
+}
+
 OnConvTriggers["BDC_open_gate"] = function(speaker,keyword) {
   let feas = speaker.getHomeMap().getTile(12,38).getFeatures();
   let gate;
@@ -1673,6 +1685,24 @@ OnConvTriggers["automaton"] = function(speaker,keyword) {
   mymap.placeThing(10,10,disauto);
   DUCamera.DrawOne(mymap,10,10);
   //DrawMainFrame("one",mymap,10,10);
+}
+
+OnConvTriggers["sacrifice_hilden"] = function(speaker,keyword) {
+  let crown = PC.checkInventory("Crown");
+  maintext.addText("<span class='sysconv'>You no longer have one: " + crown.getDesc() + ".</span>");
+  PC.removeFromInventory(crown);
+
+  let crownj = PC.checkInventory("CrownJewel");
+  maintext.addText("<span class='sysconv'>You no longer have one: " + crownj.getDesc() + ".</span>");
+  PC.removeFromInventory(crownj);
+
+  let scept = PC.checkInventory("Scepter");
+  maintext.addText("<span class='sysconv'>You no longer have one: " + scept.getDesc() + ".</span>");
+  PC.removeFromInventory(scept);
+
+  DU.gameflags.setFlag("oracle_sacrifice",1);
+
+  questlog.complete(80);
 }
 
 ConvTestFlags["on_quest"] = function(speaker,keyword,questnum) {
