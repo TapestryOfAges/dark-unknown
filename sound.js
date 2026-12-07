@@ -47,9 +47,9 @@ DUSound["sfx_walk_ug_swamp_left"] = "sfx/sfx_ug_walk_swamp.mp3";   // Dungeon SF
 DUSound["sfx_walk_ug_swamp_right"] = "sfx/sfx_ug_walk_swamp.mp3";
 DUSound["sfx_fountain_splash"] = "sfx/sfx_fountain_splash.ogg"; // Soniss 2015/Soundopolis - Water 01/Water_Fountain_Fienup_002.wav
 DUSound["sfx_ocean_waves"] = "sfx/sfx_ocean_waves.mp3"; // Soniss 2015/Soundopolis - Water Ambiences 01/Beach_Ocean_Waves_Fienup_001.wav
-DUSound["sfx_bubbling_lava"] = "sfx/sfx_bubbling_lava.mp3"; // RPG Sound Effects Bundle v1/Bubbling Lava.wav
-DUSound["sfx_fire_crackle"] = "sfx/sfx_fire_crackle.mp3"; // Dungeon SFX Pack v1/Misc/Torch 2 (loop).mp3
-DUSound["sfx_waterfall"] = "sfx/sfx_waterfall.mp3"; // Soniss 2015/Sound Ex Machine - Water Flow/Small waterfall (closer perspective) 02.wav
+DUSound["sfx_bubbling_lava"] = "sfx/sfx_bubbling_lava.ogg"; // RPG Sound Effects Bundle v1/Bubbling Lava.wav
+DUSound["sfx_fire_crackle"] = "sfx/sfx_fire_crackle.ogg"; // Dungeon SFX Pack v1/Misc/Torch 2 (loop).mp3
+DUSound["sfx_waterfall"] = "sfx/sfx_waterfall.ogg"; // Soniss 2015/Sound Ex Machine - Water Flow/Small waterfall (closer perspective) 02.wav
 DUSound["sfx_waterfall_fall"] = "sfx/sfx_waterfall_fall.mp3"; // Soniss 2015/Soundopolis - Water 01/Splash_Dive_Fienup_002.wav
 DUSound["sfx_default_hit"] = "sfx/sfx_Impact4.mp3"; // Medieval Fantasy 2 SFX Pack/Weapons/Impact4
 DUSound["sfx_sling"] = "sfx/sfx_sling.mp3"; // Medieval Fantasy 2 SFX Pack/Weapons/Stick1
@@ -76,7 +76,7 @@ DUSound["sfx_portcullis_close"] = "sfx/Portcullis Sliding Door SFX 2 (Closing).m
 DUSound["sfx_crystal_trap"] = "sfx/Nature (trap).mp3"; // MS SFX B Stereo/Nature/Nature (trap)
 DUSound["sfx_bong"] = "sfx/sfx_bong.wav";
 DUSound["sfx_teleport_pad"] = "sfx/sfx_teleport_pad.wav"; // Soniss 2015/Alexander Kopeikin - Transitions HD/transition t04 soft 016
-DUSound["sfx_portal_ambient"] = "sfx/sfx_portal_ambient.wav"; // Soniss 2015/SoundMorph - Doom Drones/amb_doomdrones_digital_spaces.wav
+DUSound["sfx_portal_ambient"] = "sfx/sfx_portal_ambient.ogg"; // Soniss 2015/SoundMorph - Doom Drones/amb_doomdrones_digital_spaces.wav
 DUSound["sfx_flute"] = "sfx/sfx_flute.wav"; // MFSFXP Misc/Button 4
 DUSound["sfx_lute"] = "sfx/sfx_lute.wav"; // MFSFXP Misc/Button 3
 DUSound["sfx_harp"] = "sfx/sfx_harp.wav"; // MFSFXP Stings/Event 9
@@ -84,7 +84,7 @@ DUSound["sfx_horn"] = "sfx/sfx_horn.wav"; // MFSFXP Stings/Event 5
 DUSound["sfx_drum"] = "sfx/sfx_drum.wav"; // MFSFXP Stings/Event 1
 DUSound["sfx_dark_transition"] = "sfx/Dark Transition.wav"; // RPGSEB Dark Transition
 DUSound["sfx_create_whirlpool"] = "sfx/whirlpool_create.mp3"; // MS SFX B Stereo/Water/Water Wall (summon)
-DUSound["sfx_whirlpool"] = "sfx/whirlpool.mp3"; // MS SFX B Stereo/Water/Water Wall (loop)
+DUSound["sfx_whirlpool"] = "sfx/whirlpool.ogg"; // MS SFX B Stereo/Water/Water Wall (loop)
 DUSound["sfx_whirlpool_travel"] = "sfx/whirlpool_travel.mp3"; // MS SFX B Stereo/Water/Water Wall (collapse)
 DUSound["sfx_portal_opens"] = "sfx/Dark_Spell_03.wav"; // Khron Studio - Elemental Epslls Vol 1/ 32.Dark Spell/
 
@@ -194,12 +194,12 @@ function handleFileLoad(event) {
   musicsloaded++;
 }
 
-function audio_init_2() {
-  createjs.Sound.addEventListener("fileload", handleFileLoadSfx);
-  for (let idx in DUSound) {    
-    createjs.Sound.registerSound(DUSound[idx], idx);
-  }
-}
+// function audio_init_2() {
+//   createjs.Sound.addEventListener("fileload", handleFileLoadSfx);
+//   for (let idx in DUSound) {    
+//     createjs.Sound.registerSound(DUSound[idx], idx);
+//   }
+// }
 
 // checks to see if the player has turned off sound
 function DUPlaySound(sound, soundmult) {
