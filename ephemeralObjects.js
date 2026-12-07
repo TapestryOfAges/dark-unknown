@@ -949,6 +949,7 @@ FlameBladeTile.prototype.applyEffect = function(silent) {
 }
 
 FlameBladeTile.prototype.doEffect = function() {
+  if (this.getExpiresTime() === -1) { return 0; }
   this.uses--;
   let resp = 0;
   if (this.uses) {
