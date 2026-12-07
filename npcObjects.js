@@ -7055,7 +7055,7 @@ LowbiePartyGroupTile.prototype = new NPCHumanGroupObject();
 
 function HeadlessGroupTinyTile() {
   this.name = 'HeadlessGroupTiny';
-  this.desc = 'headlesses';
+  this.desc = 'headless abominations';
   this.peaceAI = 'Monster-10';
   this.group = [];
   this.group[0] = new NPCList('HeadlessNPC', '1d2+1');
@@ -7080,7 +7080,7 @@ HeadlessGroupTinyTile.prototype = new NPCGroupObject();
 
 function HeadlessGroupSmallTile() {
   this.name = 'HeadlessGroupSmall';
-  this.desc = 'headlesses';
+  this.desc = 'headless abominations';
   this.peaceAI = 'Monster-10';
   this.group = [];
   this.group[0] = new NPCList('HeadlessNPC', '1d4+1');
@@ -7105,7 +7105,7 @@ HeadlessGroupSmallTile.prototype = new NPCGroupObject();
 
 function HeadlessGroupLargeTile() {
   this.name = 'HeadlessGroupLarge';
-  this.desc = 'headlesses';
+  this.desc = 'headless abominations';
   this.peaceAI = 'Monster-10';
   this.group = [];
   this.group[0] = new NPCList('HeadlessNPC', '1d5+2');
@@ -7443,8 +7443,6 @@ function GiantsGroupTile() {
   this.name = 'GiantsGroup';
   this.desc = 'giants';
   this.peaceAI = 'Monster-10';
-  this.graphic = '345.gif';
-  this.altgraphic = ['379.gif',];
   this.group = [];
   this.group[0] = new NPCList('GiantNPC', '1d2+1');
   this.group[1] = new NPCList('CyclopsNPC', '1d2');
@@ -7453,6 +7451,19 @@ function GiantsGroupTile() {
   this.movetype = MOVE_WALK;
   this.attackword = 'attack';
   this.resists = {};
+  this.graphic = 'static.gif';
+  this.spritexoffset = 0 * 32;
+  this.spriteyoffset = -152 * 32;
+
+  ManualAnimation.call(this, { 
+    animstart: 0*32,
+    animlength: 5,
+    animstyle: "random",
+    allowrepeat: 0,
+    framedurationmin: 150,
+    framedurationmax: 300,
+    startframe: "random"
+  });
 }
 GiantsGroupTile.prototype = new NPCGroupObject();
 
