@@ -1,4 +1,7 @@
 
+v 0.12.8
+ * Prices when selling things back no longer bounce around
+
 v 0.12.7
  * Permenance consumes mana
  * Fix to Lance dialog if Rhys has taken the Stone
@@ -19,7 +22,7 @@ v 0.12.7
  * Gates from Return are no longer saved when you save your game
  * Aithne should no longer hand out the same letter again
  * Giant groups have the correct art
- * Added bounds checking for Get, Search, and Push to prevent errors if you go off the edge of the map
+ * Added better bounds checking for Get, Search, and Push to prevent errors if you go off the edge of the map
 
 v 0.12.6
  * The shovel disappears when you are done with it
