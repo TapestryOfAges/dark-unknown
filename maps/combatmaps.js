@@ -1270,7 +1270,7 @@ function maps_check_escape(mapref) {
       chance = 100 - (20 + 7*numenemies);
       if (chance < 10) { chance = 10; }
     }
-    if (gamestate.getMode() === "spellbook") { chance = 100; }  // if you're here because you're casting Return, they can't stop you
+    if (PC.returning) { chance = 100; }  // if you're here because you're casting Return, they can't stop you
     if (Dice.roll("1d100") > chance) {
       if (who === PC) {
         maintext.delayedAddText("You failed to escape!");
