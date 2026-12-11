@@ -643,7 +643,7 @@ function PerformCommand(code, ctrl) {
         retval["txt"] = "Sound effects off.";
         
         if (Object.keys(ambient).length) { // if ambient is not an empty object
-          DecAmbientVol(ambient);
+          DecAmbientRawVol(ambient.song);
           ambient = {}; 
         }
       }
@@ -2272,7 +2272,7 @@ function PerformTalkTarget() {
   
     return retval;
   }
-  if (top.checkType("NPC") && (top.getAttitude() !== "friendly") && (top.getAttitude() !== "neutral")) {
+  if (top.checkType("NPC") && (top.getAttitude() !== "friendly") && (top.getAttitude() !== "neutral") && (top.getName() !== "ShepherdOfDarkNPC")) {
     let pronoun = top.getGenderedTerms().pronoun;
     pronoun = pronoun.charAt(0).toUpperCase() + pronoun.slice(1);
     retval["txt"] = pronoun + " does not want to talk to you.";
@@ -2739,6 +2739,9 @@ function PerformUseFromInventoryState(code) {  // deprecated I think
 }
 
 function MakeUseHappen(who,used,where) {
+  if (who.getSpellEffectsByName("GripOfDarkness") && (used.getName() !== "RubyGemoftheSun")) {
+    return { fin: 1, txt: "You struggle against the darkness but find you cannot move to use that!" };
+  }
   let retval = used.use(who);
   if (retval["override"] === 1) {
     delete retval["override"];
@@ -4003,6 +4006,9 @@ function performOptions(code) {
           let newvol = Math.max(0,DU.settings.getSetting("sound")-1);
           DU.settings.setSetting("sound", newvol);
           if (!newvol) { DU.gameflags.setFlag("svol",1); }
+          if (Object.keys(ambient).length > 0) {
+            ambient.song.gainnode.gain.value = (newvol/10);
+          }
         }
       } else if (targetCursor.page === 5) { // zoom
         if (DU.settings.getSetting("zoom") === 1.5) {
@@ -4034,6 +4040,9 @@ function performOptions(code) {
         DU.settings.setSetting("sound", newvol);
         if (newvol === 1) {
           ProcessAmbientNoise(PC.getHomeMap().getTile(PC.getx(),PC.gety()));
+        } 
+        if (Object.keys(ambient).length > 0) {
+          ambient.song.gainnode.gain.value = (newvol/10);
         }
       } else if (targetCursor.page === 5) { // zoom
         if (DU.settings.getSetting("zoom") === 1) {
@@ -4073,7 +4082,7 @@ function performOptions(code) {
         if (DU.settings.getSetting("sound")) {
           DU.settings.setSetting("sound",0);
           if (Object.keys(ambient).length) { // if ambient is not an empty object
-            DecAmbientVol(ambient);
+            DecAmbientRawVol(ambient.song);
             ambient = {}; 
           }
         } else {
@@ -4233,7 +4242,7 @@ function ToggleOption(opt) {
    	if (DU.settings.getSetting("sound")) { 
 	    DU.settings.setSetting("sound", 0); 
       if (Object.keys(ambient).length) { // if ambient is not an empty object
-        DecAmbientVol(ambient);
+        DecAmbientRawVol(ambient.song);
         ambient = {}; 
       }
 	  } else { 
@@ -4246,7 +4255,7 @@ function ToggleOption(opt) {
    	if (DU.settings.getSetting("ambientsound")) { 
 	    DU.settings.setSetting("ambientsound", 0); 
       if (Object.keys(ambient).length) { // if ambient is not an empty object
-        DecAmbientVol(ambient);
+        DecAmbientRawVol(ambient.song);
         ambient = {}; 
       }
 	  } else { 
