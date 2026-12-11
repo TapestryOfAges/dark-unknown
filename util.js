@@ -635,17 +635,21 @@ function ProcessAmbientNoise(newtile) {
   if (newtile.getLocalSound()) {
     let ambsound = newtile.getLocalSound();
     if (Object.keys(ambient).length === 0) {
-      ambient = DUPlayAmbient(ambsound);
+      DUPlayAmbientRaw(ambsound);
+      // now sets ambient variable in the function
     } else if (ambient.name !== ambsound) {
-      DecAmbientVol(ambient);
-      ambient = DUPlayAmbient(ambsound);
+      console.log(ambient.name);
+      console.log(ambsound);
+      DecAmbientRawVol(ambient.song);
+      DUPlayAmbientRaw(ambsound);
+      // now sets ambient variable in the function
     } else {
       // same thing playing, no need to change
     }
   } else {
     if (Object.keys(ambient).length !== 0) {
       //ambient.song.stop(); 
-      DecAmbientVol(ambient);
+      DecAmbientRawVol(ambient.song);
       ambient = {}; 
     }
   }

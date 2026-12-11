@@ -404,7 +404,7 @@ OutOfContext.onLoadData((event,serialized) => {
 
   nowplaying = {};  
   if (Object.keys(ambient).length) { // if ambient is not an empty object
-    DecAmbientVol(ambient);
+    DecAmbientRawVol(ambient.song);
   }
   ambient = {};  
   let attaches = [];
