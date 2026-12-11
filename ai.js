@@ -1180,7 +1180,7 @@ ais.Sentinel = function(who) {
   } else if (destinations[who.patrol][who.step] === "w") {
     diffx = -1*who.direction;
   } else {
-    alert("Sentinels have an invalid step, " + who.patrol + " / " + who.step);
+    //alert("Sentinels have an invalid step, " + who.patrol + " / " + who.step);
     // 2 / -1 when the upper left fire field becomes elec and traps the NW wall traveling sentinel with like 1 step
   }
 
