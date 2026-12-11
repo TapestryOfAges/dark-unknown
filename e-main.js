@@ -203,7 +203,7 @@ app.on('window-all-closed', () => {
 //});
 
 ipcMain.on('load_audio', function(event,idx) {
-  let content = fs.readFileSync(`${sfxPath}/${idx}`);
+  let content = fs.readFileSync(`${idx}`);
   mainWindow.webContents.send('sendAudio', content);
 });
 
