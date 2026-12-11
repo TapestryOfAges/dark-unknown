@@ -1066,7 +1066,7 @@ mappages["uttermostdark"].features[74] = {name : 'WalkOnUtterDark', x : 13, y : 
 
 
 mappages["uttermostdark"].npcs = [];
-mappages["uttermostdark"].npcs[0] = {name : 'ShepherdOfDarkNPC', x : 18, y : 32, skintone: 1};
+mappages["uttermostdark"].npcs[0] = {name : 'ShepherdOfDarkNPC', x : 18, y : 32, Conversation: 'darkness', Gender: 'monster', skintone: 1};
 mappages["uttermostdark"].npcs[1] = {name : 'DaemonNPC', x : 22, y : 11, skintone: 1};
 mappages["uttermostdark"].npcs[2] = {name : 'DaemonNPC', x : 22, y : 13, skintone: 1};
 mappages["uttermostdark"].npcs[3] = {name : 'UmbralDaemonNPC', x : 22, y : 48, skintone: 1};
