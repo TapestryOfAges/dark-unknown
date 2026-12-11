@@ -6204,7 +6204,7 @@ BookshelfRightMapTile.prototype = new FeatureObject();
 
 BookshelfRightMapTile.prototype.onSearched = function(who) {
   let retval = {};
-  if (DU.gameflags.getFlag("allowautomap") && !PC.checkInventory("MagicMap") && !PC.checkInventory("MagicMapUnknown")) {
+  if (DU.gameflags.getFlag("allowautomap") && !PC.checkInventory("MagicMap") && !PC.checkInventory("MagicMapUnknown") && !PC.checkInventory("MagicMapUncharged")) {
     retval.txt = "Behind the bookshelf you find a strange, faded map. You do not recognize what it shows.<br /><span class='sysconv'>You have obtained: Strange Map.</span>";
     let strangemap = localFactory.createTile("MagicMapUnknown");
     PC.addToInventory(strangemap,1);
@@ -11829,7 +11829,7 @@ EPlatformOfWavesTile.prototype = new FeatureObject();
 
 EPlatformOfWavesTile.prototype.walkon = function(who) {
   let response = {msg:""};
-  if (who.runes.kings) {
+  if (who.runes.waves) {
     let barrier = who.getHomeMap().getTile(51,48).getTopFeature();
     if (barrier) {
       response["msg"] = "You step on the platform bearing the symbol of the Rune of Waves. Your own marking burns in sympathy, and the barrier ahead dissolves.";
@@ -11911,23 +11911,9 @@ function EPlatformOfWindsTile() {
 }
 EPlatformOfWindsTile.prototype = new FeatureObject();
 
-function EPlatformOfWindsTile() {
-  //Graphics Upgraded
-  this.name = "EPlatformOfWinds";
-  this.graphic = "static.gif";
-  this.spritexoffset = -5*32;
-  this.spriteyoffset = -110*32;
-  this.layers = [["static.gif","",-7*32,-161*32]];
-  this.passable = MOVE_FLY + MOVE_ETHEREAL + MOVE_LEVITATE + MOVE_WALK;
-  this.prefix = "a";
-  this.desc = "platform";
-  this.peerview = CAVE_PEER;
-}
-EPlatformOfWindsTile.prototype = new FeatureObject();
-
 EPlatformOfWindsTile.prototype.walkon = function(who) {
   let response = {msg:""};
-  if (who.runes.kings) {
+  if (who.runes.winds) {
     let barrier = who.getHomeMap().getTile(52,51).getTopFeature();
     if (barrier) {
       response["msg"] = "You step on the platform bearing the symbol of the Rune of Winds. Your own marking burns in sympathy, and the barrier ahead dissolves.";
@@ -12332,7 +12318,7 @@ function YellowCrystalTile() {
   this.name = "YellowCrystal";
   this.graphic = "static.gif";
   this.spritexoffset = 0;
-  this.spriteyoffset = -113*32;
+  this.spriteyoffset = -115*32;
   this.prefix = "a";
   this.desc = "crystal";
   LightEmitting.call(this, 2);
@@ -12356,7 +12342,7 @@ function GreenCrystalTile() {
   this.name = "GreenCrystal";
   this.graphic = "static.gif";
   this.spritexoffset = 0;
-  this.spriteyoffset = -114*32;
+  this.spriteyoffset = -113*32;
   this.prefix = "a";
   this.desc = "crystal";
   LightEmitting.call(this, 2);
@@ -12380,7 +12366,7 @@ function RedCrystalTile() {
   this.name = "RedCrystal";
   this.graphic = "static.gif";
   this.spritexoffset = 0;
-  this.spriteyoffset = -115*32;
+  this.spriteyoffset = -114*32;
   this.prefix = "a";
   this.desc = "crystal";
   LightEmitting.call(this, 2);
@@ -14788,7 +14774,7 @@ RubyGemoftheSunTile.prototype.use = function(who) {
       themap.placeThing(53,80,daemon);
       DU.gameflags.setFlag("ashesbeacon",1);
     }
-  } else if ((themap.getName() === "uttermostdark") && (who.gety() > 27) && (who.getx() > 13)) {
+  } else if ((themap.getName() === "uttermostdark") && (((who.gety() > 27) && (who.getx() > 13) && (who.gety < 37)) || PC.getSpellEffectsByName("GripOfDarkness"))) {
     if (DU.settings.getSetting("music")) { DUPlayMusic("Despair", {fade:1}); }
     let uii = document.getElementById('uiinterface');
     if (uii) {
