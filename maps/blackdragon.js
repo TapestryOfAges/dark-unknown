@@ -652,7 +652,7 @@ mappages["blackdragon3"].OrbPulse = function(mapref) {
   mapref.Enter = function(who,frommap,oldx,oldy,destx,desty) {
     if (who === PC) {
       if (who.checkInventory("JusticeOrb")) {
-        maintext.addText("The strange blue, crystalline orb you are carrying begins to pulse with a slow, blue light.");
+        maintext.addText("<span class='sysconv'>The strange blue, crystalline orb you are carrying begins to pulse with a slow, blue light.</span>");
       }
     }
   }
@@ -1333,7 +1333,7 @@ mappages["blackdragon_int3"].OrbPulse = function(mapref) {
   mapref.Enter = function(who,frommap,oldx,oldy,destx,desty) {
     if (who === PC) {
       if (who.checkInventory("JusticeOrb")) {
-        maintext.addText("The strange blue, crystalline orb you are carrying begins to pulse with a slow, blue light.");
+        maintext.addText("<span class='sysconv'>The strange blue, crystalline orb you are carrying begins to pulse with a slow, blue light.</span>");
       }
     }
   }
