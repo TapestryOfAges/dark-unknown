@@ -174,7 +174,7 @@ function FinishAnimation(param) {
 
     if (stillalive > -1) {
       if (Math.floor(prehp) === Math.floor(param.def.getHP())) {
-        retval["txt"] += ": Scratched!"; 
+        retval["txt"] += ": Grazed!"; 
       } else {
         let damagedesc = GetDamageDescriptor(param.def); 
         retval["txt"] += ": " + damagedesc + "!"; 
@@ -253,7 +253,7 @@ function DealandDisplayDamage(def,atk,dmg, dmgtype) {
       desc = desc.charAt(0).toUpperCase() + desc.slice(1);
       if (stillalive > -1) {
         if (Math.floor(prehp) === Math.floor(def.getHP())) {
-          maintext.delayedAddText(desc + ": Scratched!"); 
+          maintext.delayedAddText(desc + ": Grazed!"); 
         } else {
           let damagedesc = GetDamageDescriptor(def); 
           maintext.delayedAddText(desc + ": " + damagedesc + "!"); 
