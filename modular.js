@@ -261,7 +261,10 @@ OnDamagedFuncs["split"] = function(atk,who,dmg,weapon) {
 }
 
 OnDamagedFuncs["darkhurt"] = function(atk,who,dmg,weapon) {
-  if (atk !== PC) {
+  if (atk.getName() === "StormCloud") {
+    maintext.addText(`The form in the darkness waves a clawed hand, and the cloud disperses.`);
+    atk.expiresTime = 1;
+  } else if (atk !== PC) {
     maintext.addText(`The form in the darkness gestures casually.`);
     DealandDisplayDamage(atk, who, 9999, "force");
     PlayCastSound(who, "sfx_mind");
@@ -524,7 +527,7 @@ OnDeathFuncs["utterDaemon"] = function(who) {
   let npcs = who.getHomeMap().npcs.getAll();
   let count = 0;
   for (let i=0;i<npcs.length;i++) {
-    if ((npcs[i].getName() === "DaemonNPC") && (npcs[i] !== who)) { count++; }
+    if ((npcs[i].getName() === "DaemonNPC") && (npcs[i] !== who) && (npcs[i].getAttitude() !== "friendly")) { count++; }
   }
   if (!count) {
     let door = who.getHomeMap().getTile(21,10).getTopFeature();
