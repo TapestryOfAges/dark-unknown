@@ -139,17 +139,17 @@ function page_pre_zero() {
       let changelog = document.getElementById("changelog");
       if (changelog) {
         changelog.innerHTML = `<p class='charcreate'>CHANGELOG:</p><ul style='margin-top:0px>`;
-        changelog.innerHTML += `<li class='changelog'>Permanence consumes mana</li>`;
-        changelog.innerHTML += `<li class='changelog'>Searching Justice's room now has a quest entry</li>`;
-        changelog.innerHTML += `<li class='changelog'>Flame Blade no longer ends after use when made Permanent</li>`;
-        changelog.innerHTML += `<li class='changelog'>Lysander won't continue to appear after being put to rest</li>`;
-        changelog.innerHTML += `<li class='changelog'>Oracle correctly checks if you have an offering</li>`;
-        changelog.innerHTML += `<li class='changelog'>Liche will blow up the door if you try to hide behind it</li>`;
-        changelog.innerHTML += `<li class='changelog'>More people have info about Nightshade and Mistletoe</li>`;
-        changelog.innerHTML += `<li class='changelog'>Fixed required reagents for fixing the Wand</li>`;
-        changelog.innerHTML += `<li class='changelog'>Using a locked container when you have the key opens it automatically</li>`;
-        changelog.innerHTML += `<li class='changelog'>Giant groups have the correct art</li>`;
-        changelog.innerHTML += `<li class='changelog'>Added more bounds checking for Get, Search, Push</li>`;
+        changelog.innerHTML += `<li class='changelog'>The width of the selling information when selling to merchants no longer shifts around</li>`;
+        changelog.innerHTML += `<li class='changelog'>Ambient sfx finally loop seamlessly</li>`;
+        changelog.innerHTML += `<li class='changelog'>Permanence now has sfx and sparkles</li>`;
+        changelog.innerHTML += `<li class='changelog'>Flame Blade correctly reports its bonus damage on the "Effects" stats page</li>`;
+        changelog.innerHTML += `<li class='changelog'>Final boss can disperse a Storm rather than trying to attack the cloud</li>`;
+        changelog.innerHTML += `<li class='changelog'>If Gripped by the final boss, you can no longer use scrolls and potions</li>`;
+        changelog.innerHTML += `<li class='changelog'>Fixed issue with final boss dialog</li>`;
+        changelog.innerHTML += `<li class='changelog'>If Gripped farther than its usual radius, X lets you use it to trigger the endgame anyway</li>`;
+        changelog.innerHTML += `<li class='changelog'>You can no longer get a second Strange Map</li>`;
+        changelog.innerHTML += `<li class='changelog'>Trying to cast a spell on the far side of energy barriers no longer causes a crash</li>`;
+        changelog.innerHTML += `<li class='changelog'>Fixed rune checks in the ethereal plane</li>`;
         changelog.innerHTML += `</ul>`;
       }
     }

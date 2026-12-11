@@ -1,6 +1,24 @@
 
+v 0.12.9
+ * Changed "Scratched!" to "Grazed!" to make it clearer that you had done no damage this time, not that the entity was overall barely scratched
+ 
+
 v 0.12.8
- * Prices when selling things back no longer bounce around
+ * The width of the selling information when selling to merchants no longer shifts around
+ * Ambient sfx finally loop seamlessly
+ * Some crystal colors had swapped
+ * When casting Return, you can't fail to escape a combat map (I already had a provision for this, it just wasn't working properly)
+ * Bugfix to Permanence
+ * Permanence now has sfx and sparkles
+ * Flame Blade correctly reports its bonus damage on the "Effects" stats page 
+ * Final boss can disperse a Storm rather than trying to attack the cloud
+ * If Gripped by the final boss, you can no longer use scrolls and potions
+ * Fixed issue with final boss dialog
+ * If Gripped farther than its usual radius, gem lets you use it to trigger the endgame anyway
+ * You can no longer get a second Strange Map
+ * Trying to cast a spell on the far side of energy barriers no longer causes a crash
+ * Justice Orb glowing appears in yellow on the text pane, to call attention
+ * Fixed rune checks in the ethereal plane
 
 v 0.12.7
  * Permenance consumes mana
