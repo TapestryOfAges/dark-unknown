@@ -1396,7 +1396,7 @@ magic[SPELL_WIND_CHANGE_LEVEL][SPELL_WIND_CHANGE_ID].executeSpell = function(cas
   targetCursor.spelldetails = { caster: caster, infused: infused, free: free, targettype: "dir"};
 
   resp["txt"] = "";
-  resp["input"] = "&gt; Choose direction wind will come from- ";
+  resp["input"] = "&gt; Direction wind will come from- ";
   resp["fin"] = 4;
   gamestate.setMode("choosedir");
   return resp;
@@ -4899,7 +4899,7 @@ magic[SPELL_FIRE_AND_ICE_LEVEL][SPELL_FIRE_AND_ICE_ID].executeSpell = function(c
     }
   }
 
-  let circle = [[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]];  // circle around the PC
+  let circle = [[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]];  // circle around the caster
   let waittime = 100; // ms between flames
   PlayCastSound(caster,"sfx_fire_ice");  
   ShowEffect("", 500, "fireandice.gif", 0, -32, {map:castermap, x:centerx+circle[0][0], y:centery+circle[0][1]});
@@ -4942,7 +4942,9 @@ magic[SPELL_FIRE_AND_ICE_LEVEL][SPELL_FIRE_AND_ICE_ID].executeSpell = function(c
         maintext.addText(desc);
       }
     }
-    DUCamera.Draw(castermap, centerx, centery,PC);
+    if (castermap === PC.getHomeMap()) {
+      DUCamera.Draw(castermap, PC.getx(), PC.gety(),PC);
+    }
     //DrawMainFrame("draw", castermap, centerx, centery);
     DrawTopbarFrame("<p>" + PC.getHomeMap().getDesc() + "</p>");  
     caster.endTurn();
@@ -5369,10 +5371,13 @@ function PerformPermanence(caster, infused, free, tgt) {
     effect.setExpiresTime(-1);
 
     if (!free) {
-      let mana = this.getManaCost(infused);
+      let mana = magic[SPELL_PERMANENCE_LEVEL][SPELL_PERMANENCE_ID].getManaCost(infused);
       CastSpellMana(caster,mana);
       DebugWrite("magic", "Spent " + mana + " mana.<br />");
     }
+
+    PlayCastSound(caster,"sfx_buff");
+    ShowEffect(caster, 1000, "spellsparkles-anim.gif", 0, COLOR_BLUE);
 
     retval["txt"] = `The ${effect.getDesc()} spell has been rendered permanent.`;
   } else {
@@ -5956,8 +5961,10 @@ function TravelByMoongate(who,color,destmap,destx,desty) {
         castermap.moveThing(destx,desty,who);
         castermap.moveThing(destx,desty,gate);
       } else {
+        who.returning = 1;
         MoveBetweenMaps(who, castermap, destmap, destx, desty);
         MoveFeatureBetweenMaps(gate, destmap, destx, desty);
+        delete who.returning;
       }
       DUCamera.Draw(destmap, destx, desty,PC);
       //DrawMainFrame("draw", destmap, destx, desty);
@@ -6149,6 +6156,7 @@ function PerformSpellcast() {
   }
 
   if (themap.getLOS(PC.getx(), PC.gety(), targetCursor.x, targetCursor.y, 1) >= LOS_THRESHOLD) { 
+    let retval = {};
     retval["fin"] = 0;
     if (targetCursor.command === "u") {
       retval["txt"] = "You cannot reach there!";
