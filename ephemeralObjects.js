@@ -937,7 +937,7 @@ FlameBladeTile.prototype = new EphemeralObject();
 
 FlameBladeTile.prototype.applyEffect = function(silent) {
   let who = this.getAttachedTo();
-  this.moredesc = `(+<span style="color:cyan">${this.power}</span>)`;
+  this.moredesc = `(+<span style="color:cyan">${this.damage}</span>)`;
   if (who) {
     who.setLight(who.getLight() + .5);
     if ((who === PC) && !silent) {
