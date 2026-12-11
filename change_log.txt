@@ -1,6 +1,7 @@
 
 v 0.12.9
  * Changed "Scratched!" to "Grazed!" to make it clearer that you had done no damage this time, not that the entity was overall barely scratched
+ * NPCs casting Fire and Ice don't try to end their turns twice in a row
  
 
 v 0.12.8

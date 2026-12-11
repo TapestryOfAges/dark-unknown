@@ -3054,6 +3054,7 @@ ais.ai_cast = function(who) {
       if (spelloptions[sroll] === "FireIce") {
         AnnounceSpellcast("Fire and Ice",who);
         magic[SPELL_FIRE_AND_ICE_LEVEL][SPELL_FIRE_AND_ICE_ID].executeSpell(who,0,0);
+        return "special_wait";
       }
       if (spelloptions[sroll] === "Smite") {
         AnnounceSpellcast("Smite",who);
