@@ -1301,7 +1301,7 @@ WestCoastCaveTile.prototype = new TerrainObject();
 
 function NortheastCoastMeadowTile() {
   this.name = "NortheastCoastMeadow";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
   //this.overlay = "necoast.gif";
@@ -1319,7 +1319,7 @@ NortheastCoastMeadowTile.prototype = new TerrainObject();
 
 function NortheastCoastTile() {
   this.name = "NortheastCoast";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
   //this.overlay = "necoast.gif";
@@ -1337,7 +1337,7 @@ NortheastCoastTile.prototype = new TerrainObject();
 
 function NortheastCoastSandTile() {
   this.name = "NortheastCoastSand";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
   //this.overlay = "necoast-sand.gif";
@@ -1355,7 +1355,7 @@ NortheastCoastSandTile.prototype = new TerrainObject();
 
 function NortheastCoastDirtTile() {
   this.name = "NortheastCoastDirt";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
   //this.overlay = "necoast-sand.gif";
@@ -1373,7 +1373,7 @@ NortheastCoastDirtTile.prototype = new TerrainObject();
 
 function NortheastCoastCaveTile() {
   this.name = "NortheastCoastCave";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
   //this.overlay = "necoast-sand.gif";
@@ -1391,7 +1391,7 @@ NortheastCoastCaveTile.prototype = new TerrainObject();
 
 function SouthwestCoastMeadowTile() {
   this.name = "SouthwestCoastMeadow";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
 //  this.overlay = "swcoast.gif";
@@ -1409,7 +1409,7 @@ SouthwestCoastMeadowTile.prototype = new TerrainObject();
 
 function SouthwestCoastTile() {
   this.name = "SouthwestCoast";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
 //  this.overlay = "swcoast.gif";
@@ -1427,7 +1427,7 @@ SouthwestCoastTile.prototype = new TerrainObject();
 
 function SouthwestCoastSandTile() {
   this.name = "SouthwestCoastSand";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
   //this.overlay = "swcoast-sand.gif";
@@ -1445,7 +1445,7 @@ SouthwestCoastSandTile.prototype = new TerrainObject();
 
 function SouthwestCoastDirtTile() {
   this.name = "SouthwestCoastDirt";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
   //this.overlay = "swcoast-sand.gif";
@@ -1463,7 +1463,7 @@ SouthwestCoastDirtTile.prototype = new TerrainObject();
 
 function SouthwestCoastCaveTile() {
   this.name = "SouthwestCoastCave";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
   //this.overlay = "swcoast-sand.gif";
@@ -1481,7 +1481,7 @@ SouthwestCoastCaveTile.prototype = new TerrainObject();
 
 function NorthwestCoastMeadowTile() {
   this.name = "NorthwestCoastMeadow";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
 //  this.overlay = "nwcoast.gif";
@@ -1499,7 +1499,7 @@ NorthwestCoastMeadowTile.prototype = new TerrainObject();
 
 function NorthwestCoastTile() {
   this.name = "NorthwestCoast";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
 //  this.overlay = "nwcoast.gif";
@@ -1517,7 +1517,7 @@ NorthwestCoastTile.prototype = new TerrainObject();
 
 function NorthwestCoastSandTile() {
   this.name = "NorthwestCoastSand";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
 //  this.overlay = "nwcoast-sand.gif";
@@ -1535,7 +1535,7 @@ NorthwestCoastSandTile.prototype = new TerrainObject();
 
 function NorthwestCoastDirtTile() {
   this.name = "NorthwestCoastDirt";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
 //  this.overlay = "nwcoast-sand.gif";
@@ -1553,7 +1553,7 @@ NorthwestCoastDirtTile.prototype = new TerrainObject();
 
 function NorthwestCoastCaveTile() {
   this.name = "NorthwestCoastCave";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
 //  this.overlay = "nwcoast-sand.gif";
@@ -1571,7 +1571,7 @@ NorthwestCoastCaveTile.prototype = new TerrainObject();
 
 function SoutheastCoastMeadowTile() {
   this.name = "SoutheastCoastMeadow";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
 //  this.overlay = "secoast.gif";
@@ -1589,7 +1589,7 @@ SoutheastCoastMeadowTile.prototype = new TerrainObject();
 
 function SoutheastCoastTile() {
   this.name = "SoutheastCoast";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
 //  this.overlay = "secoast.gif";
@@ -1607,7 +1607,7 @@ SoutheastCoastTile.prototype = new TerrainObject();
 
 function SoutheastCoastSandTile() {
   this.name = "SoutheastCoastSand";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
   //this.overlay = "secoast-sand.gif";
@@ -1625,7 +1625,7 @@ SoutheastCoastSandTile.prototype = new TerrainObject();
 
 function SoutheastCoastDirtTile() {
   this.name = "SoutheastCoastDirt";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
   //this.overlay = "secoast-sand.gif";
@@ -1643,7 +1643,7 @@ SoutheastCoastDirtTile.prototype = new TerrainObject();
 
 function SoutheastCoastCaveTile() {
   this.name = "SoutheastCoastCave";
-  this.graphic = "flowing_animations.gif";
+  this.graphic = "water.gif";
   this.spritexoffset = "-192";
   this.spriteyoffset = "0";
   //this.overlay = "secoast-sand.gif";
