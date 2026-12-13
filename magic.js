@@ -6018,7 +6018,7 @@ function ShowEffect(onwhat, duration, graphic, xoff, yoff, extraparams) {
     DebugWrite("magic", "Tried to create a second effect on " + onwhat.getName() + ".<br />");
     return; 
   }  //if there's already an effect playing, don't replace it with another one, just play the first only    
-  let displayspecs = getDisplayCenter(PC.getHomeMap(),PC.getx(),PC.gety());
+//  let displayspecs = getDisplayCenter(PC.getHomeMap(),PC.getx(),PC.gety());
   let where = {};
   where.x = 0;
   where.y = 0;
