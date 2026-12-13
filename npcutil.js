@@ -749,7 +749,9 @@ function StepOrSidestep(who, path, finaldest, nopush, nodanger) {
                 who.getHomeMap().moveThing(path[0],path[1],who);
                 tile.executeWalkons(who);
                 moved["canmove"] = 1;
-                DUCamera.Draw(who.getHomeMap(),PC.getx(),PC.gety(),PC);
+                if (who.getHomeMap() === PC.getHomeMap()) {
+                  DUCamera.Draw(who.getHomeMap(),PC.getx(),PC.gety(),PC);
+                }
                 //DrawMainFrame(who.getHomeMap(),"draw",PC.getx(),PC.gety());
               } else {
                 // bed is, somehow, full
