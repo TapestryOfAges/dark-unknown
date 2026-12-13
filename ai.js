@@ -3752,10 +3752,10 @@ ais.ai_magmaspit = function(who) {
   if (!tgt) { return; }
 
   let bolt = {};
-  bolt.graphic = "flowing_animations.gif";
-  bolt.xoffset = -224;
+  bolt.graphic = "blasts.gif";
+  bolt.xoffset = 0;
   bolt.yoffset = 0;
-  bolt.directionalammo = 0;
+  bolt.directionalammo = 1;
   bolt = GetEffectGraphic(who,tgt,bolt);
   let dmg = Dice.roll(DMG_HEAVY);
   let atkhit = 1;
@@ -4022,7 +4022,7 @@ ais.elderdragon = function(who) {
     // in a fight
     if (!who.first) { who.first = 1; return retval; }
     if (who.breathing) {
-      console.log("Dragon is exhaling.");
+//      console.log("Dragon is exhaling.");
       let tgt = who.getHomeMap().getTile(who.breathx,who.breathy).getTopNPC();
       if (!tgt) { 
         if ((PC.getx() === who.breathx) && (PC.gety() === who.breathy)) { tgt = PC; }
@@ -4108,10 +4108,10 @@ ais.elderdragon = function(who) {
       let action;
       let roll = Dice.roll("1d100");
       let elementals = who.earth + who.fire + who.water + who.air;
-      console.log("Remaining elemental summons: " + elementals);
-      console.log("Die roll: " + roll);
-      if (isadj) { console.log("Using adjacent moveset."); }
-      else { console.log("Using no-adjacent moveset."); }
+//      console.log("Remaining elemental summons: " + elementals);
+//      console.log("Die roll: " + roll);
+//      if (isadj) { console.log("Using adjacent moveset."); }
+//      else { console.log("Using no-adjacent moveset."); }
       if (isadj) {
         if (roll <= 15) { action = "bite"; }
         else if (roll <= 40) { action = "claw"; }
@@ -4128,13 +4128,13 @@ ais.elderdragon = function(who) {
         else if (roll <= 60) { action = "conjure"; }
         else  { action = "approach"; }
       }
-      console.log("Chosen action: " + action);
+//      console.log("Chosen action: " + action);
 
       if ((foes.length === 0) || ((action === "spellcast") && (GetDistance(who.getx(),who.gety(),nearby.getx(),nearby.gety()) > 5.5))) {
         // All enemies are very distant from the dragon, so it will head towards the player
         action = "approach";
         nearby = PC;
-        console.log("All enemies are distant. Overriding action choice: action is now APPROACH.");          
+//        console.log("All enemies are distant. Overriding action choice: action is now APPROACH.");          
       }
 
 
@@ -4175,7 +4175,7 @@ ais.elderdragon = function(who) {
         if (cast === "special_wait") { retval["wait"] = 1; }
       } else if (action === "conjure") {
         roll = Dice.roll("1d"+elementals);
-        console.log("Rolled " + roll + " to determine elemental choice.");
+//        console.log("Rolled " + roll + " to determine elemental choice.");
         if (roll < who.air) {
           let coords = {};
           let coordsfound = 0;
@@ -4260,8 +4260,8 @@ ais.elderdragon = function(who) {
         let chk = Dice.roll("1d"+foes.length+"-1");
         who.breathx = foes[chk].getx();
         who.breathy = foes[chk].gety();
-        console.log("Breathing at:");
-        console.log(foes[chk]);
+//        console.log("Breathing at:");
+//        console.log(foes[chk]);
         who.breathing = foes[chk];
       } else if (action === "backoff") {
         let xdiff = nearby.getx() - who.getx();
@@ -4317,7 +4317,7 @@ ais.elderdragon = function(who) {
           //DrawMainFrame("draw",dragonmap,PC.getx(),PC.gety());
         }
       } else if (action === "approach") {
-        console.log(nearby);
+//        console.log(nearby);
         let xdiff = nearby.getx() - who.getx();
         let ydiff = nearby.gety() - who.gety();
         let wanttomove = {};
@@ -4333,7 +4333,7 @@ ais.elderdragon = function(who) {
         if ((ydiff < 0 ) && dragonmap.getTile(who.getx(),who.gety()-1).canMoveHere(MOVE_WALK).canmove && dragonmap.getTile(who.getx()+1,who.gety()-1).canMoveHere(MOVE_WALK).canmove) {
           wanttomove.north = 1;
         }
-        console.log(wanttomove);
+//        console.log(wanttomove);
         let dragonne, dragonse, dragonsw;
         for (let i=0;i<who.attachedParts.length;i++) {
           if (who.attachedParts[i].getx() === who.getx()) { dragonsw = who.attachedParts[i]; }
