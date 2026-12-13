@@ -88,7 +88,7 @@ tv.browserwidth = window.innerWidth;
 
 tv.el = function(e) {
   let code = (e.keyCode ? e.keyCode : e.which);
-  if (e.ctrlKey && (code === 73)) { OutOfContext.toggle_dev(); return; }  // ctrl-i opens dev console no matter the mode
+  if (beta && e.ctrlKey && (code === 73)) { OutOfContext.toggle_dev(); return; }  // ctrl-i opens dev console no matter the mode, if in beta mode
   if (IsWantedCode(code)) {
     if (gamestate.getMode() !== "import") {
       e.preventDefault();
@@ -109,6 +109,7 @@ tv.el = function(e) {
 {
   let callback = function() {
     audio_init();  
+    PreloadAmbients()
     set_schedules();
 
     if (tv.firsttime) {
@@ -139,17 +140,17 @@ function page_pre_zero() {
       let changelog = document.getElementById("changelog");
       if (changelog) {
         changelog.innerHTML = `<p class='charcreate'>CHANGELOG:</p><ul style='margin-top:0px>`;
-        changelog.innerHTML += `<li class='changelog'>The width of the selling information when selling to merchants no longer shifts around</li>`;
-        changelog.innerHTML += `<li class='changelog'>Ambient sfx finally loop seamlessly</li>`;
-        changelog.innerHTML += `<li class='changelog'>Permanence now has sfx and sparkles</li>`;
-        changelog.innerHTML += `<li class='changelog'>Flame Blade correctly reports its bonus damage on the "Effects" stats page</li>`;
-        changelog.innerHTML += `<li class='changelog'>Final boss can disperse a Storm rather than trying to attack the cloud</li>`;
-        changelog.innerHTML += `<li class='changelog'>If Gripped by the final boss, you can no longer use scrolls and potions</li>`;
-        changelog.innerHTML += `<li class='changelog'>Fixed issue with final boss dialog</li>`;
-        changelog.innerHTML += `<li class='changelog'>If Gripped farther than its usual radius, X lets you use it to trigger the endgame anyway</li>`;
-        changelog.innerHTML += `<li class='changelog'>You can no longer get a second Strange Map</li>`;
-        changelog.innerHTML += `<li class='changelog'>Trying to cast a spell on the far side of energy barriers no longer causes a crash</li>`;
-        changelog.innerHTML += `<li class='changelog'>Fixed rune checks in the ethereal plane</li>`;
+        changelog.innerHTML += `<li class='changelog'>Changed "scratched" to "grazed" to make it clearer that you had done no damage this time, not that the entity was barely scratched</li>`;
+        changelog.innerHTML += `<li class='changelog'>NPCs casting Fire and Ice don't try to end their turns twice in a row</li>`;
+        changelog.innerHTML += `<li class='changelog'>Fixed bug with NPCs joining each other in double beds and the game camera</li>`;
+        changelog.innerHTML += `<li class='changelog'>Magma Spawn's spit now shows as a fireball until it hits and places lava</li>`;
+//        changelog.innerHTML += `<li class='changelog'></li>`;
+//        changelog.innerHTML += `<li class='changelog'>If Gripped by the final boss, you can no longer use scrolls and potions</li>`;
+//        changelog.innerHTML += `<li class='changelog'>Fixed issue with final boss dialog</li>`;
+//        changelog.innerHTML += `<li class='changelog'>If Gripped farther than its usual radius, X lets you use it to trigger the endgame anyway</li>`;
+//        changelog.innerHTML += `<li class='changelog'>You can no longer get a second Strange Map</li>`;
+//        changelog.innerHTML += `<li class='changelog'>Trying to cast a spell on the far side of energy barriers no longer causes a crash</li>`;
+//        changelog.innerHTML += `<li class='changelog'>Fixed rune checks in the ethereal plane</li>`;
         changelog.innerHTML += `</ul>`;
       }
     }
