@@ -1,7 +1,9 @@
 
 v 0.12.9
  * Changed "Scratched!" to "Grazed!" to make it clearer that you had done no damage this time, not that the entity was overall barely scratched
- 
+ * NPCs casting Fire and Ice don't try to end their turns twice in a row
+ * Fixed bug with NPCs joining each other in double beds and the game camera
+ * Magma Spawn's spit now shows as a fireball until it hits and places lava
 
 v 0.12.8
  * The width of the selling information when selling to merchants no longer shifts around

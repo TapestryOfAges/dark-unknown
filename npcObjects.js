@@ -7749,7 +7749,7 @@ function MagmaLizardGroupTile() {
   this.desc = 'fire lizards';
   this.peaceAI = 'Monster-10';
   this.group = [];
-  this.group[0] = new NPCList('MagmaLizardNPC', '1d4');
+  this.group[0] = new NPCList('MagmaSpawnNPC', '1d4');
   this.group[1] = new NPCList('FireLizardNPC', '1d4+1');
   this.group[2] = new NPCList('FireElementalNPC', '1d2-1');
   this.movetype = MOVE_WALK;

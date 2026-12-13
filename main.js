@@ -13,7 +13,7 @@ let eidos = new Platonic();
 //var universe = new Object;
 
 let DU = {};
-DU.version = "0.12.8";
+DU.version = "0.12.9";
 
 let PC = new PCObject();
 DU.gamelength = 0;
@@ -24,7 +24,8 @@ let timeouts = {};
 PC.assignSerial();
 
 let nowplaying = {};  // .song = a SoundJS object for current music, .name = name of the song
-let ambient = {};  // .song = a SoundJS object for current ambient noise, .name = name of the sound
+let ambient = {};  // .song = a raw object for current ambient noise, .name = name of the sound
+let ambientsfx = {}; // preloading the ambient noises
 let laststep = "left";
 
 DU.maps = new MapMemory();
