@@ -2,20 +2,33 @@
 
 // much knowledge taken from stackoverflow: https://stackoverflow.com/questions/29882907/how-to-seamlessly-loop-sound-with-web-audio-api
 
-function DUPlayAmbientRaw(sounddesc) {
-  var sound = DUSound[sounddesc];
-  ambient = { name: sounddesc };
-  OutOfContext.fetch_sound(sound);
+function PreloadAmbients() {
+  let ambientlist = ["sfx_whirlpool", "sfx_portal_ambient", "sfx_fountain_splash", "sfx_ocean_waves", "sfx_bubbling_lava", "sfx_fire_crackle", "sfx_waterfall"];
+  for (let i=0;i<ambientlist.length;i++) {
+    console.log(`Call to load ${ambientlist[i]}`);
+    let loadsound = DUSound[ambientlist[i]];
+    OutOfContext.fetch_sound(loadsound);
+  }
 }
 
-OutOfContext.onGetSound((event, buffer) => { 
+OutOfContext.onGetSound((event, params) => {
+  let buffer = params.content;
+  let soundname = params.name;
+  console.log(`Received buffer for ${soundname}`);
+//  let arraybuff = toArrayBuffer(buffer);
+  ambientsfx[soundname] = buffer;
+});
+
+function DUPlayAmbientRaw(sounddesc) {
+  ambient = { name: sounddesc };
+
   let context = new AudioContext();
   let source = context.createBufferSource();
   let gainnode = context.createGain();
   gainnode.connect(context.destination);
   source.connect(gainnode);
 
-  let arraybuff = toArrayBuffer(buffer);
+  let arraybuff = toArrayBuffer(ambientsfx[DUSound[sounddesc]]);
   context.decodeAudioData(arraybuff, function(result) {
     source.buffer = result;
     gainnode.gain.value = 0;
@@ -25,7 +38,7 @@ OutOfContext.onGetSound((event, buffer) => {
     ambient.song =  playing; 
     setTimeout(function() { IncAmbientRawVol(playing); }, 500);
   });
-});
+}
 
 function IncAmbientRawVol(playing) {
   if (playing.name === ambient.name) {
