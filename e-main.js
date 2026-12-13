@@ -204,7 +204,7 @@ app.on('window-all-closed', () => {
 
 ipcMain.on('load_audio', function(event,idx) {
   let content = fs.readFileSync(`${idx}`);
-  mainWindow.webContents.send('sendAudio', content);
+  mainWindow.webContents.send('sendAudio', {content: content, name: idx});
 });
 
 ipcMain.on('load_music', function(event,idx) {
