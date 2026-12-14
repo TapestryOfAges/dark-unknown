@@ -4481,7 +4481,14 @@ magic[SPELL_STORM_LEVEL][SPELL_STORM_ID].executeSpell = function(caster, infused
   let castermap = caster.getHomeMap();
   if (!castermap.getScale()) {
     DebugWrite("magic", "Tried to cast Storm on an overland map.<br />");
-    resp["txt"] = "You summon a small storm, which soon ends.";
+    PlayCastSound(caster,"sfx_thunder");
+    if (castermap.getTile(caster.getx(),caster.gety()).getTerrain().getName().includes("Forest")) {
+      resp["txt"] = "You summon a small storm. A bolt of lightning strikes a nearby tree! The storm soon ends.<br /><span class='sysconv'>You have obtained: Lightning Wood.</span>";
+      let lwood = localFactory.createTile("LightningWood");
+      caster.addToInventory(lwood,1);
+    } else {
+      resp["txt"] = "You summon a small storm, which soon ends.";
+    }
     return resp;
   }
 //  let liobj = localFactory.createTile("Storm");
