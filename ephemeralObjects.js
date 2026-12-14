@@ -914,15 +914,18 @@ FireArmorTile.prototype.endEffect = function(silent) {
 
 FireArmorTile.prototype.flashback = function(attacker) {
 //  let dmg = RollDamage(this.getPower());
-  let tmpdmg = prepareSpellDamage(this,attacker,this.getPower(),"fire");
-  let dmg = tmpdmg.dmg;
-  if (attacker === PC) {
-    maintext.delayedAddText("Flames burn you!");
+  if (attacker.checkType("NPC") || attacker.checkType("PC")) {
+    let tmpdmg = prepareSpellDamage(this,attacker,this.getPower(),"fire");
+    let dmg = tmpdmg.dmg;
+    if (attacker === PC) {
+      maintext.delayedAddText("Flames burn you!");
+    }
+    //let dead = attacker.dealDamage(dmg, this.getAttachedTo(), "fire");
+    let dead = DealandDisplayDamage(attacker, this.getAttachedTo(), dmg, "fire");
+    ShowEffect(attacker, 700, "static.gif", RED_SPLAT_X, RED_SPLAT_Y);
+    return dead;
   }
-  //let dead = attacker.dealDamage(dmg, this.getAttachedTo(), "fire");
-  let dead = DealandDisplayDamage(attacker, this.getAttachedTo(), dmg, "fire");
-  ShowEffect(attacker, 700, "static.gif", RED_SPLAT_X, RED_SPLAT_Y);
-  return dead;
+  return;
 }
 
 function FlameBladeTile() {
