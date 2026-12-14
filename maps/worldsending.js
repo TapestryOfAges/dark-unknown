@@ -582,10 +582,10 @@ mappages["worldsending2"].terrain[12] = 'BK BK BK BK BK BK BK BK BK BK BK BK BK 
 mappages["worldsending2"].terrain[13] = 'BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK cw cw cw cf cf cf cf cf _c _c cw ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww cw cw BK BK BK BK BK';
 mappages["worldsending2"].terrain[14] = 'BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK cw cw cw cf cf c/ ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww cw BK BK BK BK BK';
 mappages["worldsending2"].terrain[15] = 'BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK cw cw c/ ww ww ww ww ww ww ww ww ww ww ww ww ww ww ww cw cw cw cw cw cw cw cw cw cw ww ww ww ww cw BK BK BK BK BK';
-mappages["worldsending2"].terrain[16] = 'BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK cw cw ww ww ww ww ww ww ww ww /c -c -c -c cw cw cw cw cw cw cw cw BK BK BK BK BK cw ww ww ww ww cw BK BK BK BK BK';
-mappages["worldsending2"].terrain[17] = 'BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK cw cw cw cw cw ww ww ww ww ww ww cw cw cw cf cf cf cw cw cw cw cw cf cf cf cw BK BK BK BK BK cw cw ww ww ww cw BK BK BK BK BK';
-mappages["worldsending2"].terrain[18] = 'BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK cw ww ww ww ww ww ww ww ww ww cw cw BK cw cw cf cf cw cw cw cf cf cf cf cf cw BK BK BK BK BK BK cw ww ww ww cw BK BK BK BK BK';
-mappages["worldsending2"].terrain[19] = 'BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK cw cw ww ww ww ww ww ww ww ww ww cw BK BK BK cw cw cw cw cw cf cf cf cf cf cw cw BK BK BK BK cw cw cw ww ww ww cw BK BK BK BK BK';
+mappages["worldsending2"].terrain[16] = 'BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK cw cw ww ww ww ww ww ww ww ww /c -c -c -c cw cw cw cw cw cw cw cw cw cw cw cw BK cw ww ww ww ww cw BK BK BK BK BK';
+mappages["worldsending2"].terrain[17] = 'BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK cw cw cw cw cw ww ww ww ww ww ww cw cw cw cf cf cf cw cw cw cw cw cf cf cf cf cf cf cf cw BK cw cw ww ww ww cw BK BK BK BK BK';
+mappages["worldsending2"].terrain[18] = 'BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK cw ww ww ww ww ww ww ww ww ww cw cw BK cw cw cf cf cw cw cw cf cf cf cf cf cf cf cf cf cw BK BK cw ww ww ww cw BK BK BK BK BK';
+mappages["worldsending2"].terrain[19] = 'BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK cw cw ww ww ww ww ww ww ww ww ww cw BK BK BK cw cw cw cw cw cf cf cf cf cf cw cw cw cw cw cw cw cw cw ww ww ww cw BK BK BK BK BK';
 mappages["worldsending2"].terrain[20] = 'BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK cw ww ww ww ww ww ww ww ww ww ww cw cw BK BK BK BK BK BK cw cf cf cf cw cw cw BK cw cw cw cw cw ww ww ww ww ww cw BK BK BK BK BK';
 mappages["worldsending2"].terrain[21] = 'BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK cw cw ww ww ww ww cw ww ww ww ww ww ww cw cw cw cw BK BK BK cw cw cw cw cw BK BK cw cw ww ww ww ww ww ww ww ww ww cw BK BK BK BK BK';
 mappages["worldsending2"].terrain[22] = 'BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK BK cw ww ww ww ww cw cw cw ww ww ww ww ww ww ww ww cw cw cw cw cw cw cw cw cw cw cw cw ww ww ww ww ww ww ww ww ww ww cw BK BK BK BK BK';
@@ -770,6 +770,8 @@ mappages["worldsending2"].features[124] = {name : 'LadderDown', x : 17, y : 9, e
 mappages["worldsending2"].features[125] = {name : 'SkeletonDecoration', x : 20, y : 29};
 mappages["worldsending2"].features[126] = {name : 'LadderDown', x : 42, y : 19, entermap : 'worldsending3', enterx : 30, entery : 13};
 mappages["worldsending2"].features[127] = {name : 'LadderUp', x : 45, y : 18, entermap : 'worldsending1', enterx : 58, entery : 30};
+mappages["worldsending2"].features[128] = {name : 'TeleporterPlatform', x : 50, y : 17};
+mappages["worldsending2"].features[129] = {name : 'WoodSign', x : 48, y : 17, desc : "sign that reads: \"This way to return to World's Ending\""};
 
 
 mappages["worldsending2"].npcs = [];
@@ -826,6 +828,9 @@ mappages["worldsending2"].onload = function(mapref) {
   if ((gamestate.getMode() !== "loadgame") && (!DU.gameflags.getFlag("editor"))) {
     let crystal = mapref.getTile(40,65).getTopFeature();
     if (PC.checkInventory(crystal) || DU.gameflags.getFlag("worldsendingraft")) { mapref.deleteThing(crystal); }
+
+    let teleporter = mapref.getTile(50,17).getTopFeature();
+    teleporter.setDestination({map:mapref.getName(), x: 45, y: 45});
 
     if (DU.gameflags.getFlag("worldsendingraft")) {
       let receptacle = mapref.getTile(39,28).getTopFeature();
