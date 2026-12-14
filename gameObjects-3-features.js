@@ -12129,6 +12129,9 @@ StormCloudTile.prototype.myTurn = function() {
       dmg = Math.floor(dmg/2)+1;
     }
 
+    let wpn = localFactory.createTile("SpellWeapon");
+    wpn.dmgtype = "lightning";
+
     let desc = targetlist[chosenidx].getDesc();
     desc = desc.charAt(0).toUpperCase() + desc.slice(1);
     let descval = {txt: desc};
@@ -12137,9 +12140,8 @@ StormCloudTile.prototype.myTurn = function() {
     let tocoords = GetCoords(stormmap,targetlist[chosenidx].getx(), targetlist[chosenidx].gety());
     let duration = (Math.pow( Math.pow(targetlist[chosenidx].getx() - cloud.x, 2) + Math.pow (targetlist[chosenidx].gety() - cloud.y, 2)  , .5)) * 50;
     let destgraphic = {graphic:"static.gif", xoffset:RED_SPLAT_X, yoffset:RED_SPLAT_Y, overlay:"spacer.gif"};
-    AnimateEffect({atk:this, def:targetlist[chosenidx], fromcoords:fromcoords, tocoords:tocoords, ammographic:boltgraphic, destgraphic:destgraphic, sounds:sounds, type:"missile", duration:duration, ammoreturn:0, dmg:dmg, endturn:1, retval:descval, dmgtype:"lightning", doagain:[]});
+    AnimateEffect({atk:this, def:targetlist[chosenidx], fromcoords:fromcoords, tocoords:tocoords, ammographic:boltgraphic, destgraphic:destgraphic, sounds:sounds, weapon:wpn, type:"missile", duration:duration, ammoreturn:0, dmg:dmg, endturn:1, retval:descval, dmgtype:"lightning", doagain:[]});
         
-    //WORKING HERE- check over
   } else { return 1; }
   
   return 0;
