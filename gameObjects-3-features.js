@@ -10463,7 +10463,7 @@ EPQuakesTile.prototype.myTurn = function() {
     for (let key in m.tunnels) {
       let anychange = 0;
       let dieroll = Dice.roll("1d100");
-      console.log(dieroll);
+//      console.log(dieroll);
       if (dieroll <= this.chance) { // this tunnel changes state
         anychange = 1;
         let testacre = m.getTile(m.tunnels[key][0][0], m.tunnels[key][0][1]);
