@@ -312,6 +312,7 @@ function DoAction(code, ctrl) {
     gamestate.setMode("player");
   }
   if (gamestate.getMode() === "player") {  // PC's turn, awaiting commands
+    gamestate.setMode("player-working");
     let response;
     if (PC.getSpellEffectsByName("GripOfDarkness")) {
       response = CheckGrip(code, ctrl);
@@ -343,6 +344,7 @@ function DoAction(code, ctrl) {
         raceWarning = 1;
       }
     }  
+    if (gamestate.getMode() === "player-working") { gamestate.setMode("player"); }
   }
   else if (gamestate.getMode() === "anykey") {
     if ((code >= 37) && (code <= 40)) { 
