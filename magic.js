@@ -4728,7 +4728,7 @@ magic[SPELL_ETHEREAL_TRAVEL_LEVEL][SPELL_ETHEREAL_TRAVEL_ID].executeSpell = func
           DUPlaySound("sfx_portal_opens");
           retval["txt"] = "The portal opens!";
           if (!free) {
-            let mana = magic[SPELL_CHARM_LEVEL][SPELL_CHARM_ID].getManaCost(infused);
+            let mana = magic[SPELL_ETHEREAL_TRAVEL_LEVEL][SPELL_ETHEREAL_TRAVEL_ID].getManaCost(infused);
             CastSpellMana(caster,mana);
             DebugWrite("magic", "Spent " + mana + " mana.<br />");
           }
@@ -4755,6 +4755,12 @@ magic[SPELL_ETHEREAL_TRAVEL_LEVEL][SPELL_ETHEREAL_TRAVEL_ID].executeSpell = func
   } else if (caster.getHomeMap().getName().includes("ether") || caster.getHomeMap().getName().includes("plane") || caster.getHomeMap().getName().includes("airtower")) {
     let destmap = DU.maps.addMap("asharden3");
     PlayCastSound(caster,"sfx_teleport");  
+    if (!free) {
+      let mana = magic[SPELL_ETHEREAL_TRAVEL_LEVEL][SPELL_ETHEREAL_TRAVEL_ID].getManaCost(infused);
+      CastSpellMana(caster,mana);
+      DebugWrite("magic", "Spent " + mana + " mana.<br />");
+    }
+          
     TravelByMoongate(caster,"red", destmap, 27, 19);
     retval["fin"] = 3;
     return retval;
