@@ -1710,7 +1710,7 @@ ConvTestFlags["on_quest"] = function(speaker,keyword,questnum) {
   console.log(questnum);
   let dq = questlog.findQuest(questnum);
   console.log(dq);
-  if ((dq > -1) && questlog.log[dq].active) {
+  if ((dq > -1) && questlog.log[dq].active && !questlog.log[dq].completed) {
     return 1;
   }
   return 0;
