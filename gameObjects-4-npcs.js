@@ -1717,6 +1717,14 @@ NPCObject.prototype.moveMe = function(diffx,diffy,noexit) {
 NPCObject.prototype.myTurn = function() {
   maintext.flushDelayedText();
 
+  if (!maps.getMap(this.getHomeMap().getName())) {
+    // removing from timeline, its map is gone
+
+    DebugWrite("gameobj", "<span style='font-weight:bold'>Creature " + this.getName() + " : " + this.getSerial() + " removed from game- map gone.</span><br />");
+  
+    return 1;
+  }
+
   if (PC.dead) { 
     let NPCevent = new GameEvent(this);
     DUTime.addAtTimeInterval(NPCevent,this.nextActionTime(1));  // if this still isn't fast enough, make the next action time be not until the PC wakes up anyway
@@ -1735,13 +1743,6 @@ NPCObject.prototype.myTurn = function() {
   raceWarning = 0;
   if (this.fled) { return 1; }
   DebugWrite("new", "<div style='border-style:inset; border-color:#999999'><span style='" + debugstyle.header + "'>" + this.getName() + " (" + this.getNPCName() + "), serial " + this.getSerial() + " is starting its turn at " + this.getx() + "," + this.gety() + ", timestamp " + DUTime.getGameClock().toFixed(5) + ".</span><br />");
-  if (!maps.getMap(this.getHomeMap().getName())) {
-    // removing from timeline, its map is gone
-
-    DebugWrite("gameobj", "<span style='font-weight:bold'>Creature " + this.getName() + " : " + this.getSerial() + " removed from game- map gone.</span><br />");
-  
-    return 1;
-  }
 
   if (this.expiresTime && (this.expiresTime <= DUTime.getGameClock())) {
     DebugWrite("gameobj", "<span style='font-weight:bold'>Creature " + this.getName() + " : " + this.getSerial() + " expired, removing itself.</span><br />");
