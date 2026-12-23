@@ -70,6 +70,10 @@ function DUPlayAmbientRaw(sounddesc) {
     // }
 
 //    ambient = { name: sounddesc, status: "start" };
+    if (ambient.name === sounddesc) { return; }  // This is already playing
+    if (ambient.name) { // something is playing and it isn't this
+      DecAmbientRawVol(ambient.song); 
+    }
     ambient = { name: sounddesc };
 
     source.buffer = result;
@@ -168,7 +172,9 @@ function DecAmbientRawVol(playing, setstatus) {
   //   console.log("AMBIENT: In dec, current status is playing. Doesn't matter whether same or different, keep fading this one.");
   // }
 
-
+  if (!PC.getHomeMap().getTile(PC.getx(),PC.gety()).getLocalSound()) {
+    ambient = { name: "" };
+  }
   if (playing && (playing.name !== PC.getHomeMap().getTile(PC.getx(),PC.gety()).getLocalSound())) {
     if (setstatus) { 
 //      ambient.status = "dec"; 
@@ -180,7 +186,6 @@ function DecAmbientRawVol(playing, setstatus) {
       playing.gainnode.gain.value = Math.max(playing.gainnode.gain.value - .05, 0);
       setTimeout(function() { DecAmbientRawVol(playing); }, 110);
     } else {
-
       playing.source.stop();
       playing.context.close();
     }
