@@ -1232,11 +1232,11 @@ function ManualAnimation(params) {
 
     let waittime = Math.floor(Math.random() * (who.framedurationmax - who.framedurationmin +1)) + who.framedurationmin;
     let ts = who;
-    setTimeout(function() { ts.animateMe(); }, waittime);
+    setTimeout(function() { ts.animateMe(saveiteration); }, waittime);
   }
 
-  this.animateMe = function() {
-//    console.log("In animateMe " + this.getName() + " , (" + this.getx() + "," + this.gety() + ")");
+  this.animateMe = function(si) {
+//    console.log("In animateMe " + this.getName() + " , (" + this.getx() + "," + this.gety() + ") in universe " + si);
     if (this.noAnim) { return; }
 
     if ((this.getSerial() === 1) && (this !== PC)) { console.log("NUKING OLD PC ANIM"); return; }
@@ -1321,7 +1321,7 @@ function ManualAnimation(params) {
       waittime = waittime * delaymult;
 //    if (this.checkType("human")) { console.log(waittime); }
       let ts = this;
-      setTimeout(function() { ts.animateMe(); }, waittime);
+      setTimeout(function() { ts.animateMe(si); }, waittime);
     } else {
       this.animating = 0;
     }
