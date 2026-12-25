@@ -2981,6 +2981,14 @@ Platonic.prototype.getForm = function (name) {
   }
 }
 
+Platonic.prototype.getTopSerial = function() {
+  let sermax = 0;
+  for (let tilename in this.data) {
+    if (this.data[tilename].getSerial() > sermax) { sermax = this.data[tilename].getSerial(); }
+  }
+  return sermax;
+}
+
 function MapMemory() {
   this.data = {};	
 }
