@@ -5,6 +5,7 @@ v 0.12.10
  * Going up from the Underworld into World's Ending, on L2 there is a teleporter into the main dungeon
  * Closed a window where it was possible to send another command while it was still processing the first
  * Ethereal Travel properly consumes mana on the return journey
+ * Return spell no longer sometimes causes cycling graphics on other tiles
 
 v 0.12.9
  * Changed "Scratched!" to "Grazed!" to make it clearer that you had done no damage this time, not that the entity was overall barely scratched
