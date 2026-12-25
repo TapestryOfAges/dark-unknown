@@ -700,7 +700,6 @@ function AnimateMoongate(obj, repeat, dir, waitdur, destroywhendone) {
   else { obj.spriteyoffset = 0; }
   if (PC.getHomeMap() === obj.getHomeMap()) {
     DUCamera.DrawOne(obj.getHomeMap(), obj.getx(), obj.gety());
-    //DrawMainFrame("one", obj.getHomeMap(), obj.getx(), obj.gety());
     timeouts[obj.getSerial()] = setTimeout(function() { ContinueMoongateAnimation(obj, repeat, dir, waitdur, destroywhendone) }, waitdur);
   }
 }
