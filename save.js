@@ -370,6 +370,7 @@ OutOfContext.onLoadData((event,serialized) => {
 
   DebugWrite("saveload", "<br /><br /><p>" + serialized + "</p><br />");
   let savedata = JSON.parse(serialized);  
+  saveiteration++;
   let universe = {};
   
   let loadmaps = {};
@@ -632,6 +633,8 @@ OutOfContext.onLoadData((event,serialized) => {
   PC.getHomeMap().moveThing(PC.getx(),PC.gety(),PC);
   
   maxserial = topserial;
+  let topplatonic = eidos.getTopSerial();
+  if (topplatonic > maxserial) { maxserial = topplatonic; }
   if (DU.gameflags.getFlag("act2")) {
     DUMusic["Dark Towne"] = "Towne";
   } else {
