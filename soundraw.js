@@ -5,7 +5,7 @@
 function PreloadAmbients() {
   let ambientlist = ["sfx_whirlpool", "sfx_portal_ambient", "sfx_fountain_splash", "sfx_ocean_waves", "sfx_bubbling_lava", "sfx_fire_crackle", "sfx_waterfall"];
   for (let i=0;i<ambientlist.length;i++) {
-    console.log(`Call to load ${ambientlist[i]}`);
+  //  console.log(`Call to load ${ambientlist[i]}`);
     let loadsound = DUSound[ambientlist[i]];
     OutOfContext.fetch_sound(loadsound);
   }
@@ -14,7 +14,7 @@ function PreloadAmbients() {
 OutOfContext.onGetSound((event, params) => {
   let buffer = params.content;
   let soundname = params.name;
-  console.log(`Received buffer for ${soundname}`);
+  //console.log(`Received buffer for ${soundname}`);
 //  let arraybuff = toArrayBuffer(buffer);
   ambientsfx[soundname] = buffer;
 });
@@ -30,46 +30,6 @@ function DUPlayAmbientRaw(sounddesc) {
   let arraybuff = toArrayBuffer(ambientsfx[DUSound[sounddesc]]);
   context.decodeAudioData(arraybuff, function(result) {
 
-    // if (ambient.hasOwnProperty("status")) {
-    //   if (ambient.status === "start") {
-    //     // this shouldn't be possible
-    //     console.log("AMBIENT: Starting while starting.");
-    //     if (ambient.name === sounddesc) { 
-    //       // start and same
-    //       return;
-    //     } else {
-    //       // start and different
-    //       // don't do anything here, the next Inc for the old sound will respond to the change
-    //     }
-    //   } else if (ambient.status === "inc") {
-    //     if (ambient.name === sounddesc) { 
-    //       // inc and same
-    //       return;
-    //     } else {
-    //       // inc and different
-    //       // don't do anything here, the next Inc for the old sound will respond to the change
-    //     }
-    //   } else if (ambient.status === "dec") { // dec
-    //     if (ambient.name === sounddesc) {
-    //       // dec and same
-    //       // don't do anything, just start the new sound and let the dec that is running see that the same song has started and cut out
-    //     } else {
-    //       // dec and diff
-    //       // don't do anything, start the new sound and let the dec finish running
-    //     }
-    //   } else {
-    //     console.log("AMBIENT: starting while status is playing");
-    //     if (ambient.name === playing.name) {
-    //       console.log("AMBIENT: starting playing a sound that is already playing. Returning.");
-    //       return;
-    //     } else {
-    //       console.log("AMBIENT: Starting to play while another sound is playing. Set that sound to dec.");
-    //       DecAmbientRawVol(ambient.playing);
-    //     }
-    //   }
-    // }
-
-//    ambient = { name: sounddesc, status: "start" };
     if (ambient.name === sounddesc) { return; }  // This is already playing
     if (ambient.name) { // something is playing and it isn't this
       DecAmbientRawVol(ambient.song); 
@@ -87,61 +47,7 @@ function DUPlayAmbientRaw(sounddesc) {
 }
 
 function IncAmbientRawVol(playing, setstatus) {
-  // if (ambient.status === "start") {
-  //   console.log("AMBIENT: In INC, coming from Start");
-  //   if (ambient.name === playing.name) { 
-  //     // Expected, go on. 
-  //   } else {
-  //     // ramping up but another sound has started. Bail
-  //     console.log("AMBIENT: starting sound is not this sound, taper off.");
-  //     DecAmbientRawVol(playing,0);
-  //     return;
-  //   }
-  // } else if (ambient.status === "inc") {
-  //   console.log("AMBIENT: In INC, current status is INC.");
-  //   if (setstatus) { console.log("Somehow here with setstatus?"); }
-  //   if (ambient.name === playing.name) {
-  //     if (setstatus) {
-  //       // first time in for this file, but somehow the status is INC
-  //       // bail out because there is a second version of this going on at the same time?
-  //       console.log("AMBIENT: Duplicate ambient noise? Returning to allow second version to handle the incrementing.");
-  //       return;
-  //     } else {
-  //       // doing what I do- this is a later rep, still working on the right thing
-  //     }
-  //   } else {
-  //     console.log("AMBIENT: incrementing sound is not this sound, taper off.");
-  //     if (setstatus) { console.log("AMBIENT: THIS REALLY, REALLY SHOULDN'T HAPPEN"); }
-  //     DecAmbientRawVol(playing,0);
-  //     return;
-  //   }
-  // } else if (ambient.status === "dec") {
-  //   console.log("AMBIENT: In INC, coming from Dec");
-  //   if (setstatus) { console.log("AMBIENT: Somehow here with setstatus? SHOULD NEVER HAPPEN"); }
-  //   if (ambient.name === playing.name) { 
-  //     // that's this, but there is a more recent call to dec it. Let that run.
-  //     return;
-  //   } else {
-  //     // there is a more recent sound, which is being decced. Soften this one, too.
-  //     DecAmbientRawVol(playing,0);
-  //     return;
-  //   }
-  // } else { 
-  //   console.log("AMBIENT: In inc, current status is playing.");
-  //   if (ambient.name === playing.name) {
-  //     console.log("AMBIENT: same file: should already be at max volume, just exit.");
-  //     return;
-  //   } else {
-  //     console.log("AMBIENT: Different file is playing. Set it to fade.");
-  //     DecAmbientRawVol(ambient.playing,0);
-  //   }
-  // }
-
-//  if (playing.name === ambient.name) {  // should always be true after gauntlet above
   if (playing.name === PC.getHomeMap().getTile(PC.getx(),PC.gety()).getLocalSound()) {  // the sound playing is the ambient sound generated from this space
-    // if (setstatus) {
-    //   ambient.status = "inc"; 
-    // }
     if (playing.gainnode.gain.value < DU.settings.getSetting("sound")/10) {
       playing.gainnode.gain.value = Math.min(playing.gainnode.gain.value + .05, DU.settings.getSetting("sound")/10);
       if (playing.gainnode.gain.value < DU.settings.getSetting("sound")/10) {
@@ -156,22 +62,6 @@ function IncAmbientRawVol(playing, setstatus) {
 }
 
 function DecAmbientRawVol(playing, setstatus) {
-  // if ((ambient.status === "start") || (ambient.status === "inc")) {
-  //   console.log(`AMBIENT: In Dec, current status is ${ambient.status}`);
-  //   if (ambient.name === playing.name) { 
-  //     // apparently, most recent thing is this sound started playing again. Bail, let the newer edition handle things
-  //     console.log("AMBIENT: Same sound. Bailing.");
-  //     return;
-  //   } else {
-  //     // starting a new thing, just do what we're doing
-  //     console.log("AMBIENT: Different sound. Keep fading mine, let that one do its thing.");
-  //   } 
-  // } else if (ambient.status === "dec") {
-  //   console.log("AMBIENT: In dec, current status is dec. Doesn't matter whether same or different, keep fading this one.");
-  // } else {
-  //   console.log("AMBIENT: In dec, current status is playing. Doesn't matter whether same or different, keep fading this one.");
-  // }
-
   if (!PC.getHomeMap().getTile(PC.getx(),PC.gety()).getLocalSound()) {
     ambient = { name: "" };
   }
@@ -187,7 +77,11 @@ function DecAmbientRawVol(playing, setstatus) {
       setTimeout(function() { DecAmbientRawVol(playing); }, 110);
     } else {
       playing.source.stop();
-      playing.context.close();
+      if (playing.context.state !== "closed") {
+        playing.context.close();
+      } else {
+        console.log("would have closed, but it was already so.");
+      }
     }
   }
 }
@@ -199,4 +93,72 @@ function toArrayBuffer(buffer) {
     view[i] = buffer[i];
   }
   return arrayBuffer;
+}
+
+function DUPlayMusicRaw(songname, loop) {
+  nowplaying = { type: "raw", name: songname, song: null, loop: loop };
+  OutOfContext.fetch_music(DUMusic[songname] + ".ogg");
+}
+
+OutOfContext.onGetMusic((event,params) => {
+  let buffer = params.content;
+  let soundname = params.name;
+  if (`${DUMusic[nowplaying.name]}.ogg` !== soundname) { return; }
+
+  let context = new AudioContext();
+  let source = context.createBufferSource();
+  let gainnode = context.createGain();
+  gainnode.connect(context.destination);
+  source.connect(gainnode);
+
+  let arraybuff = toArrayBuffer(buffer);
+  context.decodeAudioData(arraybuff, function(result) {
+    source.buffer = result;
+    gainnode.gain.value = DU.settings.getSetting("music")/10;
+    source.start(0);
+    source.loop = nowplaying.loop;
+    delete nowplaying.loop;
+
+    let playing = {context: context, source: source, gainnode: gainnode, name: nowplaying.name};
+    nowplaying.song = playing;
+  });
+});
+
+function DUStopMusicRaw() {
+  nowplaying.song.source.stop();
+  if (nowplaying.song.context.state !== "closed") {
+    console.log("Would have closed music, but it was already closed.");
+    nowplaying.song.context.close();
+  }
+  nowplaying = {};
+}
+
+function DUFadeOutRaw(sound,params) {
+  nowplaying.fading = 1;
+  if (nowplaying.song.gainnode.gain.value > 0) {
+    console.log(nowplaying.song.gainnode.gain.value);
+    nowplaying.song.gainnode.gain.value = Math.max(nowplaying.song.gainnode.gain.value - .05, 0);
+    console.log(nowplaying.song.gainnode.gain.value);
+    setTimeout(function() { DuFadeOutRawContinue(sound,params); }, 110);
+  } else {
+    console.log("Finished raw fadeout.");
+    delete params.fade;
+    DUStopMusicRaw();
+    DUPlayMusic(sound,params);
+  }
+}
+
+function DuFadeOutRawContinue(sound,params) {
+  console.log(nowplaying.song.gainnode.gain.value);
+  if (nowplaying.fading) {
+    if (nowplaying.song.gainnode.gain.value > 0) {
+      nowplaying.song.gainnode.gain.value = Math.max(nowplaying.song.gainnode.gain.value - .05, 0);
+      setTimeout(function() { DuFadeOutRawContinue(sound,params); }, 110);
+    } else {
+      console.log("Finished raw fadeout.");
+      delete params.fade;
+      DUStopMusicRaw();
+      DUPlayMusic(sound,params);
+    }
+  }
 }

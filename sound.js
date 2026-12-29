@@ -224,9 +224,19 @@ function DUPlayMusic(sound, params) {
     if (nowplaying.name === sound) { return nowplaying; }
     if (!params.fade) {
       StopMusic();
-      StartSong(sound,params);
+      if (params.queue || (sound === "Lost Hope") || (sound === "Shadows") || (sound === "Lullaby")) {
+        StartSong(sound,params);
+      } else {
+        let loop = false;
+        if (DU.settings.getSetting("loopmusic")) { loop = true; }
+        DUPlayMusicRaw(sound,loop);
+      }
     } else {
-      FadeMusic(sound,params);
+      if (nowplaying.type === "raw") {
+        DUFadeOutRaw(sound,params);
+      } else {
+        FadeMusic(sound,params);
+      }
     }
   }
   return;  
@@ -238,6 +248,7 @@ function StartSong(sound, params) {
   let playing = {};
   playing.song = new Audio(GetMusicPath(sound)); 
   playing.name = sound; 
+  playing.type = "audio";
   playing.song.loop = loopval;
   playing.song.volume = DU.settings.getSetting("music")/10;
   if (params.startat) { playing.song.currentTime = params.startat; }
@@ -255,7 +266,8 @@ function FadeMusic(sound,params) {
     setTimeout(function() { FadeMusic(sound,params); }, 150);
   } else {
     playing.song.pause();
-    StartSong(sound,params);
+    delete params.fade;
+    DUPlayMusic(sound,params);
   }
 }
 
@@ -298,8 +310,12 @@ function DecAmbientVol(playing) {
 
 function StopMusic(playing) {
   if (!playing) { playing = nowplaying; }
-  if (playing.song) {
-    playing.song.pause();
+  if (playing.type === "raw") {
+    DUStopMusicRaw();
+  } else {
+    if (playing.song) {
+      playing.song.pause();
+    }
   }
   nowplaying = {};
 }
