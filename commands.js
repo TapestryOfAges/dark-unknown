@@ -2883,24 +2883,7 @@ function PerformYell() {
 		} else if (inputText.txt === "FUTHARK") {
 		  PC.runes.kings = 1;
 		  PC.setRuneCooldown("kings",0);
-		} else if (inputText.txt === "QUAKE") {
-		  Earthquake();
-		} else if (inputText.txt === "RUNTEST") {
-		  RunTest();
-		} else if (inputText.txt === "TESTPAIN") {
-      let hurtnpcs = PC.getHomeMap().npcs.getAll();
-      for (let i=0;i<hurtnpcs.length;i++) {
-		    hurtnpcs[i].setHP(2);
-		  }
-		} else if (inputText.txt === "TESTRING") {
-		  TestRing();
-		} else if (inputText.txt === "SOUNDCHK") {
-		  createjs.Sound.play("Mainland", {loop: -1});
-		} else if (inputText.txt === "SHOWMAP") {
-      if (debug) {
-        DisplayTestMap();
-      }
-    } else if (inputText.txt === "TESTTOWER") {
+		} else if (inputText.txt === "TESTTOWER") {
       let newmap = new GameMap();
       if (maps.getMap("toshin3")) {
 				newmap = maps.getMap("toshin3");
@@ -2997,6 +2980,12 @@ function PerformYell() {
       castermob.setAttitude("hostile");
       castermob.setPeaceAI("TestAnimations");
       castermob.setCurrentAI("TestAnimations");
+    } else if (inputText.txt === "PAULON") {
+      targetCursor.command === "t"
+      gamestate.setMode("talk");
+      let paulon = maps.getMap("ellusus_limbo").getTile(0,2).getTopNPC();
+      PerformTalk(paulon,"paulon","_yes");
+      return {fin:0};
 // REAL YELLS START HERE
 		} else if (inputText.txt === "KARIS") {
 		  if (PC.getHomeMap().getName() === "asharden1") {
