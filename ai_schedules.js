@@ -895,6 +895,53 @@ ais.PassYggdrasGuardDoor = function(who,params) {
   alert("Error in PassYggdrasGuardDoor - called by " + who.getNPCName());
 }
 
+ais.PassYggdras2GuardDoor = function(who,params) {
+  DebugWrite("schedules", "In PassYggdrasGuardDoor going " + params.dir + ".<br />");
+  let door = who.getHomeMap().getTile(24,28).getTopFeature();
+  if (who.getx() === 23) {
+    DebugWrite("schedules", "West of door, going east. ");
+    if (!door.open) {
+      DebugWrite("schedules", "Unlock and open door. ");
+      door.unlockMe();
+      MakeUseHappen(who,door,"map");
+    }
+    who.moveMe(1,0);
+    DebugWrite("schedules", "Step through. Activity unfinished.<br />");
+    return {fin:0};
+  } else if (who.getx() === 25) {
+    DebugWrite("schedules", "East of door, going west. ");
+    if (!door.open) {
+      DebugWrite("schedules", "Unlock and open door. ");
+      door.unlockMe();
+      MakeUseHappen(who,door,"map");
+    }
+    who.moveMe(-1,0);
+    DebugWrite("schedules", "Step through. Activity unfinished.<br />");
+    return {fin:0};
+  } else if (params.dir === "east") {
+    who.moveMe(1,0);
+    DebugWrite("schedules", "In doorway, heading east. Stepped out. ");
+    if (door.open) {
+      DebugWrite("schedules", "Door was open, closing.");
+      MakeUseHappen(who,door,"map");
+    }
+    door.lockMe();
+    DebugWrite("schedules", "Door locked : " + door.getLocked() + ". Activity complete.<br />");
+    return {fin:1};  
+  } else {
+    who.moveMe(-1,0);
+    DebugWrite("schedules", "In doorway, heading west. Stepped out. ");
+    if (door.open) {
+      DebugWrite("schedules", "Door was open, closing.");
+      MakeUseHappen(who,door,"map");
+    }
+    door.lockMe();
+    DebugWrite("schedules", "Door locked : " + door.getLocked() + ". Activity complete.<br />");
+    return {fin:1};  
+  }
+  alert("Error in PassYggdrasGuardDoor - called by " + who.getNPCName());
+}
+
 ais.PassBDCGuardDoor = function(who,params) {
   let door = who.getHomeMap().getTile(11,28).getTopFeature();
   if (who.getx() === 10) {
