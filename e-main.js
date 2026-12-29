@@ -209,5 +209,5 @@ ipcMain.on('load_audio', function(event,idx) {
 
 ipcMain.on('load_music', function(event,idx) {
   let content = fs.readFileSync(`${musicPath}/${idx}`);
-  mainWindow.webContents.send('sendMusic', content);
+  mainWindow.webContents.send('sendMusic', {content: content, name : idx});
 });
